@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Tengah Semester (UTS) | Pendidikan Pancasila dan Kewarganegaraan</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #C8102E;
+            --secondary-color: #FFD700;
+            --dark-color: #222222;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f0f2f5;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+        nav h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--light-color);
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero */
+        .quiz-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .quiz-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="60" font-size="80" text-anchor="middle" fill="rgba(255,215,0,0.05)">🏆</text></svg>') center/300px no-repeat;
+        }
+        .quiz-hero .label {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .quiz-hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .quiz-hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: auto;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        /* Quiz Info Bar */
+        .quiz-info {
+            background: var(--dark-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        .quiz-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .quiz-info strong {
+            color: var(--secondary-color);
+        }
+
+        /* Timer */
+        .timer-bar {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.8rem 2rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: sticky;
+            top: 60px;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .timer-bar.warning {
+            background: linear-gradient(90deg, var(--danger-color), #ff6b6b);
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Container */
+        .quiz-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .card-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card-header.complex {
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+        }
+        .card-header.bs {
+            background: linear-gradient(135deg, #00695c, #00897b);
+        }
+        .card-header.match {
+            background: linear-gradient(135deg, #e65100, #f57c00);
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .required::after {
+            content: ' *';
+            color: var(--danger-color);
+        }
+
+        /* Stimulus Box */
+        .stimulus {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            font-style: italic;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .stimulus strong {
+            color: var(--primary-color);
+            font-style: normal;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .stimulus .source {
+            display: block;
+            text-align: right;
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 0.5rem;
+            font-style: normal;
+        }
+
+        /* Question */
+        .question {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        .question.complex {
+            border-left-color: #6a1b9a;
+        }
+        .question.bs {
+            border-left-color: #00695c;
+        }
+        .question.match {
+            border-left-color: #e65100;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .question-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .question-number.complex {
+            background: #6a1b9a;
+        }
+        .question-number.bs {
+            background: #00695c;
+        }
+        .question-number.match {
+            background: #e65100;
+        }
+        .question-score {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .hots-badge {
+            background: var(--danger-color);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .question-text {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .options {
+            list-style: none;
+        }
+        .options li {
+            margin-bottom: 0.5rem;
+        }
+        .options label {
+            display: block;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options label:hover {
+            border-color: var(--primary-color);
+            background: #fff5f5;
+        }
+        .options input[type="radio"],
+        .options input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+        .options label.correct {
+            background: #d4edda;
+            border-color: var(--success-color);
+            color: #155724;
+        }
+        .options label.incorrect {
+            background: #f8d7da;
+            border-color: var(--danger-color);
+            color: #721c24;
+        }
+
+        /* Benar/Salah */
+        .bs-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 0.8rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+        .bs-row .bs-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .bs-row label {
+            padding: 0.5rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .bs-row label:hover {
+            border-color: var(--primary-color);
+        }
+        .bs-row input[type="radio"] {
+            display: none;
+        }
+        .bs-row input[type="radio"]:checked + span.benar {
+            background: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+        .bs-row input[type="radio"]:checked + span.salah {
+            background: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+        }
+        .bs-row label.correct {
+            background: #d4edda !important;
+            border-color: var(--success-color) !important;
+        }
+        .bs-row label.incorrect {
+            background: #f8d7da !important;
+            border-color: var(--danger-color) !important;
+        }
+
+        /* Menjodohkan */
+        .match-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .match-item {
+            background: white;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+        }
+        .match-item.premise {
+            border-left: 4px solid var(--primary-color);
+            background: #fff5f5;
+        }
+        .match-item.response {
+            border-left: 4px solid var(--secondary-color);
+            background: #fffde7;
+        }
+        .match-select {
+            padding: 0.5rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+        .match-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            padding-top: 0.5rem;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+            color: #856404;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid var(--info-color);
+            color: #0c5460;
+        }
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid var(--success-color);
+            color: #155724;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid var(--danger-color);
+            color: #721c24;
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+        }
+        .results-section.show {
+            display: block;
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .score-box {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(200, 16, 46, 0.3);
+        }
+        .score-box h3 {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        .score-box .score-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        .score-box .score-max {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        .final-grade {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #FFA500 100%);
+            color: var(--dark-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .final-grade h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .final-grade .grade-value {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+        .final-grade .grade-label {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 0.3rem;
+        }
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #8B0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(200, 16, 46, 0.4);
+        }
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .btn-warning {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+        }
+        .btn-warning:hover {
+            background: #FFC107;
+            transform: translateY(-2px);
+        }
+        .btn-info {
+            background: var(--info-color);
+            color: white;
+        }
+        .btn-info:hover {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Navigation Footer */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--light-color);
+            border-top: 3px solid var(--primary-color);
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .nav-footer a {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-footer a:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        .nav-footer a.prev {
+            background: #666;
+        }
+
+        /* Main Footer */
+        footer {
+            background: var(--dark-color);
+            color: #ccc;
+            padding: 2rem;
+            text-align: center;
+        }
+        footer .footer-content {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        footer h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+        footer .copyright {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 10px;
+        }
+        .progress-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Review Answer */
+        .review-item {
+            background: var(--light-color);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #ccc;
+        }
+        .review-item.correct {
+            border-left-color: var(--success-color);
+            background: #f0fff4;
+        }
+        .review-item.incorrect {
+            border-left-color: var(--danger-color);
+            background: #fff5f5;
+        }
+        .review-item.partial {
+            border-left-color: var(--warning-color);
+            background: #fffde7;
+        }
+        .review-item strong {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .quiz-hero h1 {
+                font-size: 1.6rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul li a {
+                margin: 0 0.5rem;
+            }
+            .match-container {
+                grid-template-columns: 1fr;
+            }
+            .match-arrow {
+                transform: rotate(90deg);
+                padding: 0;
+            }
+            .bs-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <h2>PPKn MTsN 6 Agam</h2>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a> &raquo; 
+        <a href="index.html#bab">Daftar Bab</a> &raquo; 
+        <strong>🏆 Ujian Tengah Semester (UTS)</strong>
+    </div>
+
+    <!-- Hero -->
+    <header class="quiz-hero">
+        <span class="label">🏆 UJIAN TENGAH SEMESTER</span>
+        <h1>Ujian Tengah Semester (UTS)</h1>
+        <p>Ujian komprehensif mencakup materi <strong>Bab 1: Sejarah Kelahiran Pancasila</strong> dan <strong>Bab 2: Norma dan UUD NRI Tahun 1945</strong>. Soal disusun dengan tingkat kesulitan <strong>HOTS (Higher Order Thinking Skills)</strong> menggunakan stimulus narasi.</p>
+    </header>
+
+    <!-- Quiz Info -->
+    <div class="quiz-info">
+        <span>📝 <strong>Bagian A:</strong> Pilihan Ganda HOTS (20 soal)</span>
+        <span>☑️ <strong>Bagian B:</strong> PG Kompleks (10 soal)</span>
+        <span>✅❌ <strong>Bagian C:</strong> Benar/Salah (5 soal)</span>
+        <span>🔗 <strong>Bagian D:</strong> Menjodohkan (5 soal)</span>
+        <span>⏱️ <strong>Waktu:</strong> 120 menit</span>
+    </div>
+
+    <!-- Timer -->
+    <div class="timer-bar" id="timerBar">
+        ⏱️ Waktu Tersisa: <span id="timer">120:00</span>
+    </div>
+
+    <div class="quiz-container">
+
+        <!-- Data Siswa -->
+        <div class="card">
+            <div class="card-header">📋 Data Siswa</div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    ℹ️ UTS ini terdiri dari <strong>4 bagian</strong> dengan total <strong>40 soal</strong>. Waktu pengerjaan <strong>120 menit</strong>. Pastikan data diri terisi dengan benar sebelum memulai.
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">NIS</label>
+                        <input type="text" id="nis" placeholder="Nomor Induk Siswa">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Kelas</label>
+                        <select id="kelas">
+                            <option value="">Pilih Kelas</option>
+                            <option value="VII-A">VII-A</option>
+                            <option value="VII-B">VII-B</option>
+                            <option value="VII-C">VII-C</option>
+                            <option value="VIII-A">VIII-A</option>
+                            <option value="VIII-B">VIII-B</option>
+                            <option value="VIII-C">VIII-C</option>
+                            <option value="IX-A">IX-A</option>
+                            <option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="card">
+            <div class="card-body">
+                <div class="progress-text">Progress Pengerjaan: <span id="progressText">0 / 40 soal dijawab</span></div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- BAGIAN A: PILIHAN GANDA HOTS (20 SOAL) -->
+        <!-- ============================================ -->
+        <div class="card">
+            <div class="card-header">📝 Bagian A – Pilihan Ganda HOTS (20 Soal × 5 poin = 100 poin)</div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    ⚠️ Soal-soal berikut menggunakan <strong>stimulus narasi</strong> dengan tingkat kesulitan <strong>HOTS (C4-C6)</strong>. Bacalah stimulus dengan cermat sebelum menjawab!
+                </div>
+
+                <!-- Soal 1 -->
+                <div class="question" data-soal="A1" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 1</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 1:</strong>
+                        "Pada tanggal 18 Agustus 1945, PPKI mengambil keputusan yang sangat bersejarah, yaitu mengubah sila pertama Piagam Jakarta dari 'Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya' menjadi 'Ketuhanan Yang Maha Esa'. Perubahan ini dilakukan setelah Hatta menyampaikan aspirasi dari wakil-wakil Indonesia Timur yang mengancam akan memisahkan diri dari Republik Indonesia jika sila pertama tidak diubah."
+                        <span class="source">— Disarikan dari Kesepakatan Para Pendiri Bangsa, 1945</span>
+                    </div>
+                    <p class="question-text">Berdasarkan stimulus di atas, analisis yang paling tepat mengenai makna perubahan sila pertama Piagam Jakarta adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A1" value="a"><span>a) Golongan Islam kalah dalam perumusan dasar negara</span></label></li>
+                        <li><label><input type="radio" name="A1" value="b"><span>b) Pancasila menjadi dasar negara sekuler yang memisahkan agama dari negara</span></label></li>
+                        <li><label><input type="radio" name="A1" value="c"><span>c) Para pendiri bangsa mengutamakan persatuan dan kesatuan di atas kepentingan golongan</span></label></li>
+                        <li><label><input type="radio" name="A1" value="d"><span>d) Pemerintah Jepang memaksa para pendiri bangsa untuk mengubah sila pertama</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="question" data-soal="A2" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number">Soal 2</span>
+                        <span class="hots-badge">HOTS - C5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 2:</strong>
+                        "Sebuah berita daring melaporkan bahwa sekelompok pemuda di suatu daerah menolak pembangunan tempat ibadah agama lain di wilayah mereka dengan alasan 'daerah kami homogen'. Mereka berdalih bahwa tindakan mereka sesuai dengan nilai-nilai Pancasila. Padahal, sikap tersebut bertentangan dengan salah satu sila Pancasila yang menjamin kebebasan beragama."
+                        <span class="source">— Berita Daring, 2024 (disamarkan)</span>
+                    </div>
+                    <p class="question-text">Evaluasi yang paling tepat terhadap kasus di atas adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A2" value="a"><span>a) Sikap pemuda tersebut sesuai dengan sila pertama karena melindungi agama mayoritas</span></label></li>
+                        <li><label><input type="radio" name="A2" value="b"><span>b) Sikap pemuda tersebut bertentangan dengan sila pertama dan ketiga Pancasila karena melanggar hak beragama dan mengancam persatuan</span></label></li>
+                        <li><label><input type="radio" name="A2" value="c"><span>c) Sikap pemuda tersebut dibenarkan karena sesuai dengan otonomi daerah</span></label></li>
+                        <li><label><input type="radio" name="A2" value="d"><span>d) Sikap pemuda tersebut sesuai dengan norma kesopanan yang berlaku di masyarakat</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="question" data-soal="A3" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number">Soal 3</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 3:</strong>
+                        "Dalam sidang BPUPKI tanggal 29 Mei - 1 Juni 1945, tiga tokoh menyampaikan rumusan dasar negara. Mr. Mohammad Yamin menekankan 'Peri Kebangsaan', Prof. Dr. Soepomo menekankan 'Persatuan' dengan paham integralistik, dan Ir. Soekarno mengusulkan 'Pancasila' yang dapat diperas menjadi Trisila dan Ekasila (Gotong Royong). Ketiga rumusan ini memiliki benang merah yang sama, yaitu..."
+                        <span class="source">— Risalah Sidang BPUPKI, 1945</span>
+                    </div>
+                    <p class="question-text">Analisis yang paling tepat mengenai benang merah dari ketiga rumusan dasar negara tersebut adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A3" value="a"><span>a) Ketiganya menekankan pada aspek ekonomi dan kesejahteraan sosial</span></label></li>
+                        <li><label><input type="radio" name="A3" value="b"><span>b) Ketiganya menolak pengaruh agama dalam kehidupan bernegara</span></label></li>
+                        <li><label><input type="radio" name="A3" value="c"><span>c) Ketiganya mengadopsi sistem pemerintahan liberal dari Barat</span></label></li>
+                        <li><label><input type="radio" name="A3" value="d"><span>d) Ketiganya menekankan pada persatuan, kebangsaan, dan nilai-nilai luhur bangsa Indonesia</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="question" data-soal="A4" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 4</span>
+                        <span class="hots-badge">HOTS - C5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 4:</strong>
+                        "Seorang siswa MTs bernama Ahmad melihat temannya mencontek saat ujian. Ahmad merasa tidak enak hati karena temannya adalah sahabatnya, tetapi ia juga sadar bahwa mencontek adalah perbuatan tidak jujur. Akhirnya, Ahmad menegur temannya dan melaporkannya kepada guru."
+                    </div>
+                    <p class="question-text">Tindakan Ahmad paling tepat mencerminkan penerapan...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A4" value="a"><span>a) Norma kesusilaan yang bersumber dari hati nurani tentang jujur dan tidak jujur</span></label></li>
+                        <li><label><input type="radio" name="A4" value="b"><span>b) Norma kesopanan yang mengatur tata krama pergaulan antar-teman</span></label></li>
+                        <li><label><input type="radio" name="A4" value="c"><span>c) Norma hukum yang mewajibkan pelaporan kecurangan kepada pihak berwenang</span></label></li>
+                        <li><label><input type="radio" name="A4" value="d"><span>d) Norma agama yang hanya mengatur hubungan manusia dengan Tuhan</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="question" data-soal="A5" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 5</span>
+                        <span class="hots-badge">HOTS - C6</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 5:</strong>
+                        "Ir. Soekarno dalam pidatonya pada 1 Juni 1945 menyatakan: 'Jika kelima sila ini diperas menjadi tiga, maka lahirlah Trisila: Sosionasionalisme, Sosiodemokrasi, dan Ketuhanan. Jika diperas lagi menjadi satu, maka lahirlah Ekasila: Gotong Royong.' Soekarno menekankan bahwa gotong royong adalah inti dari kepribadian bangsa Indonesia."
+                        <span class="source">— Pidato Ir. Soekarno, 1 Juni 1945</span>
+                    </div>
+                    <p class="question-text">Jika Anda diminta merumuskan program sekolah yang mengimplementasikan konsep Ekasila (Gotong Royong) dalam konteks MTs, maka program yang paling tepat adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A5" value="a"><span>a) Lomba akademik antar-kelas untuk menentukan juara umum</span></label></li>
+                        <li><label><input type="radio" name="A5" value="b"><span>b) Penugasan individu untuk membuat karya tulis ilmiah</span></label></li>
+                        <li><label><input type="radio" name="A5" value="c"><span>c) Program kerja bakti rutin, bazar amal, dan bimbingan sebaya antar-siswa</span></label></li>
+                        <li><label><input type="radio" name="A5" value="d"><span>d) Ujian semester dengan sistem ranking untuk memotivasi siswa</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 6 -->
+                <div class="question" data-soal="A6" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number">Soal 6</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 6:</strong>
+                        "Perhatikan data berikut: UUD NRI 1945 telah mengalami empat kali amandemen (1999, 2000, 2001, 2002). Sebelum amandemen, UUD 1945 terdiri atas Pembukaan, Batang Tubuh (16 Bab, 37 Pasal), dan Penjelasan. Setelah amandemen, sistematika berubah menjadi Pembukaan dan Pasal-pasal (21 Bab, 73 Pasal). Bagian Penjelasan dihapus karena materi normatifnya dimasukkan ke dalam pasal-pasal."
+                    </div>
+                    <p class="question-text">Kesimpulan yang paling tepat dari data di atas adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A6" value="a"><span>a) Amandemen UUD 1945 mengubah Pembukaan yang menjadi dasar negara</span></label></li>
+                        <li><label><input type="radio" name="A6" value="b"><span>b) Amandemen UUD 1945 memperkuat sistem checks and balances dan HAM tanpa mengubah Pembukaan</span></label></li>
+                        <li><label><input type="radio" name="A6" value="c"><span>c) Amandemen UUD 1945 menghapus seluruh pasal-pasal lama dan menggantinya dengan yang baru</span></label></li>
+                        <li><label><input type="radio" name="A6" value="d"><span>d) Amandemen UUD 1945 dilakukan untuk mengganti dasar negara Pancasila</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 7 -->
+                <div class="question" data-soal="A7" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number">Soal 7</span>
+                        <span class="hots-badge">HOTS - C5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 7:</strong>
+                        "Seorang warga negara bernama Budi merasa dirugikan karena peraturan daerah di wilayahnya melarang kegiatan keagamaan minoritas. Budi kemudian mengajukan judicial review ke Mahkamah Konstitusi untuk menguji apakah Perda tersebut bertentangan dengan UUD NRI 1945."
+                    </div>
+                    <p class="question-text">Tindakan Budi paling tepat didasarkan pada prinsip...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A7" value="a"><span>a) Norma kesopanan yang mengatur hubungan antar-warga</span></label></li>
+                        <li><label><input type="radio" name="A7" value="b"><span>b) Kedaulatan rakyat yang diwujudkan melalui musyawarah</span></label></li>
+                        <li><label><input type="radio" name="A7" value="c"><span>c) Otonomi daerah yang memberikan kewenangan penuh kepada pemerintah daerah</span></label></li>
+                        <li><label><input type="radio" name="A7" value="d"><span>d) Supremasi konstitusi di mana UUD NRI 1945 menjadi hukum tertinggi yang harus dipatuhi peraturan di bawahnya</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 8 -->
+                <div class="question" data-soal="A8" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 8</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 8:</strong>
+                        "Di sebuah desa di Sumatera Barat, terdapat tradisi 'maanta pabalian' (mengantar makanan) kepada tetangga yang sedang memiliki hajatan. Tradisi ini telah berlangsung turun-temurun dan menjadi identitas masyarakat setempat. Namun, beberapa generasi muda mulai meninggalkan tradisi ini karena dianggap tidak relevan dengan kehidupan modern."
+                    </div>
+                    <p class="question-text">Analisis yang paling tepat mengenai tradisi tersebut dalam perspektif norma adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A8" value="a"><span>a) Tradisi tersebut merupakan wujud norma kesopanan yang bersumber dari adat istiadat masyarakat dan perlu dilestarikan sebagai identitas budaya</span></label></li>
+                        <li><label><input type="radio" name="A8" value="b"><span>b) Tradisi tersebut termasuk norma hukum yang wajib dipatuhi oleh seluruh warga</span></label></li>
+                        <li><label><input type="radio" name="A8" value="c"><span>c) Tradisi tersebut bertentangan dengan norma agama sehingga harus ditinggalkan</span></label></li>
+                        <li><label><input type="radio" name="A8" value="d"><span>d) Tradisi tersebut hanya berlaku bagi generasi tua dan tidak relevan bagi generasi muda</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 9 -->
+                <div class="question" data-soal="A9" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 9</span>
+                        <span class="hots-badge">HOTS - C5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 9:</strong>
+                        "Perhatikan tabel hierarki perundang-undangan berikut: (1) UUD NRI 1945, (2) TAP MPR, (3) UU/Perppu, (4) PP, (5) Perpres, (6) Perda Provinsi, (7) Perda Kabupaten/Kota. Seorang Bupati mengeluarkan Perda Kabupaten yang isinya bertentangan dengan Peraturan Presiden."
+                    </div>
+                    <p class="question-text">Berdasarkan hierarki perundang-undangan, konsekuensi hukum dari Perda tersebut adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A9" value="a"><span>a) Perda tetap berlaku karena dibuat oleh pejabat yang berwenang</span></label></li>
+                        <li><label><input type="radio" name="A9" value="b"><span>b) Perda harus direvisi melalui musyawarah dengan DPRD</span></label></li>
+                        <li><label><input type="radio" name="A9" value="c"><span>c) Perda batal demi hukum karena peraturan yang lebih rendah tidak boleh bertentangan dengan peraturan yang lebih tinggi</span></label></li>
+                        <li><label><input type="radio" name="A9" value="d"><span>d) Perda tetap berlaku selama tidak ada yang menggugat ke pengadilan</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 10 -->
+                <div class="question" data-soal="A10" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number">Soal 10</span>
+                        <span class="hots-badge">HOTS - C6</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 10:</strong>
+                        "Dalam era digital, banyak hoaks dan ujaran kebencian yang beredar di media sosial, terutama menjelang tahun politik. Hoaks ini sering kali memanfaatkan isu SARA (Suku, Agama, Ras, Antargolongan) untuk memecah belah persatuan bangsa."
+                    </div>
+                    <p class="question-text">Sebagai siswa MTs yang memahami Pancasila dan norma, tindakan paling tepat yang dapat Anda lakukan untuk mengatasi masalah tersebut adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A10" value="a"><span>a) Membalas hoaks dengan hoaks tandingan agar seimbang</span></label></li>
+                        <li><label><input type="radio" name="A10" value="b"><span>b) Melakukan literasi digital, menyaring informasi sebelum membagikan, dan mengedukasi keluarga tentang pentingnya tabayyun (klarifikasi)</span></label></li>
+                        <li><label><input type="radio" name="A10" value="c"><span>c) Menghindari media sosial sepenuhnya agar tidak terpapar hoaks</span></label></li>
+                        <li><label><input type="radio" name="A10" value="d"><span>d) Melaporkan semua pengguna media sosial ke polisi</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 11 -->
+                <div class="question" data-soal="A11" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number">Soal 11</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 11:</strong>
+                        "Panitia Sembilan berhasil merumuskan Piagam Jakarta pada 22 Juni 1945. Dalam Piagam Jakarta terdapat rumusan dasar negara yang sila pertamanya berbunyi: 'Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya'. Rumusan ini merupakan hasil kompromi antara golongan nasionalis dan golongan Islam."
+                    </div>
+                    <p class="question-text">Makna historis yang paling mendalam dari Piagam Jakarta adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A11" value="a"><span>a) Piagam Jakarta merupakan dokumen final yang tidak dapat diubah lagi</span></label></li>
+                        <li><label><input type="radio" name="A11" value="b"><span>b) Piagam Jakarta menunjukkan kemenangan golongan Islam atas golongan nasionalis</span></label></li>
+                        <li><label><input type="radio" name="A11" value="c"><span>c) Piagam Jakarta merupakan dasar negara yang resmi berlaku hingga sekarang</span></label></li>
+                        <li><label><input type="radio" name="A11" value="d"><span>d) Piagam Jakarta merupakan bukti semangat musyawarah dan kompromi para pendiri bangsa dalam menjembatani perbedaan demi persatuan</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 12 -->
+                <div class="question" data-soal="A12" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 12</span>
+                        <span class="hots-badge">HOTS - C5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 12:</strong>
+                        "Seorang siswa bernama Fatimah selalu mengerjakan salat Duha sebelum berangkat sekolah, jujur dalam ujian, dan membantu teman yang kesulitan. Ia melakukan semua ini bukan karena takut dihukum atau ingin dipuji, tetapi karena kesadaran dari dalam hatinya bahwa ini adalah perintah Allah."
+                    </div>
+                    <p class="question-text">Perilaku Fatimah paling tepat mencerminkan penerapan...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A12" value="a"><span>a) Norma agama dan norma kesusilaan yang terintegrasi dalam kehidupan sehari-hari</span></label></li>
+                        <li><label><input type="radio" name="A12" value="b"><span>b) Norma hukum yang diwajibkan oleh negara</span></label></li>
+                        <li><label><input type="radio" name="A12" value="c"><span>c) Norma kesopanan yang berlaku di lingkungan sekolah</span></label></li>
+                        <li><label><input type="radio" name="A12" value="d"><span>d) Norma adat yang hanya berlaku di daerah tertentu</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 13 -->
+                <div class="question" data-soal="A13" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 13</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 13:</strong>
+                        "Perhatikan pernyataan berikut: (1) BPUPKI dibentuk pada 1 Maret 1945, (2) Sidang pertama BPUPKI membahas dasar negara, (3) Piagam Jakarta dirumuskan pada 22 Juni 1945, (4) BPUPKI dibubarkan pada 7 Agustus 1945, (5) PPKI mengesahkan UUD 1945 pada 18 Agustus 1945."
+                    </div>
+                    <p class="question-text">Urutan kronologis yang paling tepat dari peristiwa-peristiwa tersebut adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A13" value="a"><span>a) (1)-(3)-(2)-(4)-(5)</span></label></li>
+                        <li><label><input type="radio" name="A13" value="b"><span>b) (2)-(1)-(3)-(5)-(4)</span></label></li>
+                        <li><label><input type="radio" name="A13" value="c"><span>c) (1)-(2)-(3)-(4)-(5)</span></label></li>
+                        <li><label><input type="radio" name="A13" value="d"><span>d) (1)-(2)-(4)-(3)-(5)</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 14 -->
+                <div class="question" data-soal="A14" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number">Soal 14</span>
+                        <span class="hots-badge">HOTS - C5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 14:</strong>
+                        "Pasal 29 ayat (1) UUD NRI 1945 menyatakan: 'Negara berdasar atas Ketuhanan Yang Maha Esa'. Pasal ini menjadi landasan konstitusional bagi kehidupan beragama di Indonesia. Namun, dalam praktiknya, masih terdapat diskriminasi terhadap minoritas agama di beberapa daerah."
+                    </div>
+                    <p class="question-text">Solusi paling tepat untuk mengatasi masalah tersebut sesuai dengan nilai-nilai Pancasila dan UUD NRI 1945 adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A14" value="a"><span>a) Menghapus pasal 29 agar negara menjadi sekuler</span></label></li>
+                        <li><label><input type="radio" name="A14" value="b"><span>b) Meningkatkan pendidikan toleransi, penegakan hukum yang adil, dan dialog antar-agama</span></label></li>
+                        <li><label><input type="radio" name="A14" value="c"><span>c) Memberikan hak istimewa kepada agama mayoritas</span></label></li>
+                        <li><label><input type="radio" name="A14" value="d"><span>d) Memisahkan urusan agama dari urusan negara sepenuhnya</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 15 -->
+                <div class="question" data-soal="A15" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number">Soal 15</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 15:</strong>
+                        "Mr. Soepomo dalam sidang BPUPKI mengemukakan paham 'integralistik' yang menyatakan bahwa negara tidak memihak pada golongan yang paling kuat, melainkan mempersatukan seluruh lapisan masyarakat. Negara menurut Soepomo adalah persatuan seluruh bangsa."
+                    </div>
+                    <p class="question-text">Kaitan pemikiran Soepomo dengan sila-sila Pancasila yang paling tepat adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A15" value="a"><span>a) Pemikiran Soepomo hanya relevan dengan sila pertama</span></label></li>
+                        <li><label><input type="radio" name="A15" value="b"><span>b) Pemikiran Soepomo bertentangan dengan demokrasi modern</span></label></li>
+                        <li><label><input type="radio" name="A15" value="c"><span>c) Pemikiran Soepomo hanya berlaku pada masa penjajahan</span></label></li>
+                        <li><label><input type="radio" name="A15" value="d"><span>d) Pemikiran Soepomo menjadi landasan sila ketiga (Persatuan Indonesia) dan sila keempat (Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan)</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 16 -->
+                <div class="question" data-soal="A16" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 16</span>
+                        <span class="hots-badge">HOTS - C5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 16:</strong>
+                        "Sebuah sekolah MTs mengadakan kegiatan 'Jumat Berbagi' di mana setiap siswa membawa makanan untuk dibagikan kepada fakir miskin di sekitar sekolah. Kegiatan ini dilakukan secara rutin setiap minggu."
+                    </div>
+                    <p class="question-text">Kegiatan tersebut merupakan implementasi dari...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A16" value="a"><span>a) Sila kedua (Kemanusiaan yang adil dan beradab) dan sila kelima (Keadilan sosial bagi seluruh rakyat Indonesia) serta nilai zakat/sedekah dalam Islam</span></label></li>
+                        <li><label><input type="radio" name="A16" value="b"><span>b) Norma hukum yang diwajibkan oleh negara</span></label></li>
+                        <li><label><input type="radio" name="A16" value="c"><span>c) Sila pertama yang menekankan pada ibadah ritual semata</span></label></li>
+                        <li><label><input type="radio" name="A16" value="d"><span>d) Norma kesopanan yang mengatur tata krama di sekolah</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 17 -->
+                <div class="question" data-soal="A17" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 17</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 17:</strong>
+                        "Perhatikan tabel berikut: Sebelum amandemen, Presiden memiliki kekuasaan sangat besar sebagai Mandataris MPR. Setelah amandemen, kekuasaan Presiden dibatasi dengan masa jabatan maksimal dua periode, dan Presiden tidak dapat membubarkan DPR."
+                    </div>
+                    <p class="question-text">Tujuan utama pembatasan kekuasaan Presiden dalam amandemen UUD NRI 1945 adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A17" value="a"><span>a) Melemahkan posisi Presiden dalam sistem pemerintahan</span></label></li>
+                        <li><label><input type="radio" name="A17" value="b"><span>b) Memberikan kekuasaan lebih besar kepada MPR</span></label></li>
+                        <li><label><input type="radio" name="A17" value="c"><span>c) Mencegah terjadinya kekuasaan otoriter dan mewujudkan sistem checks and balances</span></label></li>
+                        <li><label><input type="radio" name="A17" value="d"><span>d) Mengubah sistem pemerintahan dari presidensial menjadi parlementer</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 18 -->
+                <div class="question" data-soal="A18" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number">Soal 18</span>
+                        <span class="hots-badge">HOTS - C6</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 18:</strong>
+                        "Di era globalisasi, banyak remaja Indonesia yang lebih mengenal budaya pop Korea (K-Pop) daripada budaya daerahnya sendiri. Mereka lebih fasih berbahasa Korea daripada bahasa daerah. Fenomena ini menimbulkan kekhawatiran akan tergerusnya identitas budaya nasional."
+                    </div>
+                    <p class="question-text">Strategi paling tepat untuk mengatasi masalah tersebut tanpa menutup diri dari globalisasi adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A18" value="a"><span>a) Melarang semua budaya asing masuk ke Indonesia</span></label></li>
+                        <li><label><input type="radio" name="A18" value="b"><span>b) Menguatkan pendidikan budaya lokal di sekolah dan keluarga, sambil tetap terbuka terhadap budaya asing yang positif (glokalisasi)</span></label></li>
+                        <li><label><input type="radio" name="A18" value="c"><span>c) Mengikuti sepenuhnya budaya asing agar dianggap modern</span></label></li>
+                        <li><label><input type="radio" name="A18" value="d"><span>d) Mengisolasi diri dari pergaulan internasional</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 19 -->
+                <div class="question" data-soal="A19" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number">Soal 19</span>
+                        <span class="hots-badge">HOTS - C4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📜 Stimulus 19:</strong>
+                        "Deklarasi Djuanda pada 13 Desember 1957 menyatakan bahwa perairan di antara pulau-pulau Indonesia merupakan bagian dari wilayah Indonesia. Sebelumnya, wilayah laut Indonesia hanya 3 mil dari pantai, sehingga terdapat 'laut bebas' di tengah wilayah Indonesia yang memisahkan pulau-pulau."
+                    </div>
+                    <p class="question-text">Implikasi paling penting dari Deklarasi Djuanda bagi kedaulatan Indonesia adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A19" value="a"><span>a) Indonesia menjadi negara terluas di dunia</span></label></li>
+                        <li><label><input type="radio" name="A19" value="b"><span>b) Indonesia dapat menguasai seluruh laut di dunia</span></label></li>
+                        <li><label><input type="radio" name="A19" value="c"><span>c) Indonesia tidak perlu berkerja sama dengan negara lain dalam urusan kelautan</span></label></li>
+                        <li><label><input type="radio" name="A19" value="d"><span>d) Indonesia menyatukan wilayah kepulauan menjadi satu kesatuan yang utuh dan memperkuat kedaulatan maritim</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 20 -->
+                <div class="question" data-soal="A20" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 20</span>
+                        <span class="hots-badge">HOTS - C6</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <div class="stimulus">
+                        <strong>📰 Stimulus 20:</strong>
+                        "Sebagai siswa MTs yang tinggal di daerah perbatasan, Anda melihat banyak pemuda di daerah Anda yang kurang memiliki rasa nasionalisme. Mereka lebih mengenal negara tetangga daripada sejarah bangsanya sendiri."
+                    </div>
+                    <p class="question-text">Program paling inovatif yang dapat Anda usulkan untuk meningkatkan nasionalisme pemuda di daerah tersebut adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="A20" value="a"><span>a) Program 'Duta Pancasila' yang mengintegrasikan nilai-nilai Pancasila dengan kearifan lokal, kunjungan ke situs sejarah, dan proyek sosial masyarakat</span></label></li>
+                        <li><label><input type="radio" name="A20" value="b"><span>b) Mewajibkan semua pemuda menghafal seluruh pasal UUD 1945</span></label></li>
+                        <li><label><input type="radio" name="A20" value="c"><span>c) Melarang pemuda mengakses informasi dari negara tetangga</span></label></li>
+                        <li><label><input type="radio" name="A20" value="d"><span>d) Memberikan hukuman bagi pemuda yang tidak mengikuti upacara bendera</span></label></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- BAGIAN B: PILIHAN GANDA KOMPLEKS (10 SOAL) -->
+        <!-- ============================================ -->
+        <div class="card">
+            <div class="card-header complex">☑️ Bagian B – Pilihan Ganda Kompleks (10 Soal × 5 poin = 50 poin)</div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    ℹ️ Pada bagian ini, <strong>jawaban benar bisa lebih dari satu</strong>. Pilihlah SEMUA jawaban yang benar! Setiap soal bernilai 5 poin jika semua jawaban benar dipilih.
+                </div>
+
+                <!-- Soal B1 -->
+                <div class="question complex" data-soal="B1" data-jawaban="a,b,d" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B1</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah pernyataan yang BENAR tentang BPUPKI? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B1" value="a"><span>a) BPUPKI dibentuk pada tanggal 1 Maret 1945</span></label></li>
+                        <li><label><input type="checkbox" name="B1" value="b"><span>b) Ketua BPUPKI adalah Dr. K.R.T. Radjiman Wedyodiningrat</span></label></li>
+                        <li><label><input type="checkbox" name="B1" value="c"><span>c) BPUPKI bertugas mengesahkan UUD 1945</span></label></li>
+                        <li><label><input type="checkbox" name="B1" value="d"><span>d) BPUPKI dalam bahasa Jepang disebut Dokuritsu Junbi Coosakai</span></label></li>
+                        <li><label><input type="checkbox" name="B1" value="e"><span>e) BPUPKI beranggotakan 100 orang seluruhnya dari Indonesia</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B2 -->
+                <div class="question complex" data-soal="B2" data-jawaban="a,c,d" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B2</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah yang termasuk norma yang bersumber dari hati nurani dan pergaulan masyarakat? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B2" value="a"><span>a) Norma kesusilaan</span></label></li>
+                        <li><label><input type="checkbox" name="B2" value="b"><span>b) Norma hukum</span></label></li>
+                        <li><label><input type="checkbox" name="B2" value="c"><span>c) Norma kesopanan</span></label></li>
+                        <li><label><input type="checkbox" name="B2" value="d"><span>d) Norma yang sanksinya berupa rasa malu dan penyesalan</span></label></li>
+                        <li><label><input type="checkbox" name="B2" value="e"><span>e) Norma yang dibuat oleh lembaga negara</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B3 -->
+                <div class="question complex" data-soal="B3" data-jawaban="b,c,e" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B3</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah pernyataan yang BENAR tentang Pancasila? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B3" value="a"><span>a) Pancasila dirumuskan oleh satu orang saja yaitu Ir. Soekarno</span></label></li>
+                        <li><label><input type="checkbox" name="B3" value="b"><span>b) Pancasila disahkan sebagai dasar negara pada 18 Agustus 1945</span></label></li>
+                        <li><label><input type="checkbox" name="B3" value="c"><span>c) Rumusan resmi Pancasila terdapat dalam Pembukaan UUD 1945 alinea ke-4</span></label></li>
+                        <li><label><input type="checkbox" name="B3" value="d"><span>d) Tanggal 18 Agustus diperingati sebagai Hari Lahir Pancasila</span></label></li>
+                        <li><label><input type="checkbox" name="B3" value="e"><span>e) Pancasila merupakan kristalisasi nilai-nilai luhur bangsa Indonesia</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B4 -->
+                <div class="question complex" data-soal="B4" data-jawaban="a,b,c" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B4</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah yang merupakan fungsi kurikulum dalam konteks pendidikan Pancasila? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B4" value="a"><span>a) Fungsi konservasi - melestarikan nilai-nilai Pancasila</span></label></li>
+                        <li><label><input type="checkbox" name="B4" value="b"><span>b) Fungsi kreasi - mengembangkan kreativitas dalam mengamalkan Pancasila</span></label></li>
+                        <li><label><input type="checkbox" name="B4" value="c"><span>c) Fungsi adaptasi - menyesuaikan nilai Pancasila dengan perkembangan zaman</span></label></li>
+                        <li><label><input type="checkbox" name="B4" value="d"><span>d) Fungsi eliminasi - menghapus nilai-nilai Pancasila yang dianggap kuno</span></label></li>
+                        <li><label><input type="checkbox" name="B4" value="e"><span>e) Fungsi isolasi - memisahkan Pancasila dari kehidupan sehari-hari</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B5 -->
+                <div class="question complex" data-soal="B5" data-jawaban="a,c,d" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B5</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah pasal-pasal dalam UUD NRI 1945 yang mengatur tentang Hak Asasi Manusia? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B5" value="a"><span>a) Pasal 28A-28J</span></label></li>
+                        <li><label><input type="checkbox" name="B5" value="b"><span>b) Pasal 18 tentang Pemerintahan Daerah</span></label></li>
+                        <li><label><input type="checkbox" name="B5" value="c"><span>c) Pasal 28E tentang kebebasan beragama</span></label></li>
+                        <li><label><input type="checkbox" name="B5" value="d"><span>d) Pasal 28F tentang hak berkomunikasi dan memperoleh informasi</span></label></li>
+                        <li><label><input type="checkbox" name="B5" value="e"><span>e) Pasal 33 tentang Perekonomian Nasional</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B6 -->
+                <div class="question complex" data-soal="B6" data-jawaban="b,d,e" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B6</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah yang merupakan anggota Panitia Sembilan? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B6" value="a"><span>a) Prof. Dr. Soepomo</span></label></li>
+                        <li><label><input type="checkbox" name="B6" value="b"><span>b) Ir. Soekarno</span></label></li>
+                        <li><label><input type="checkbox" name="B6" value="c"><span>c) Mr. Mohammad Yamin</span></label></li>
+                        <li><label><input type="checkbox" name="B6" value="d"><span>d) Drs. Mohammad Hatta</span></label></li>
+                        <li><label><input type="checkbox" name="B6" value="e"><span>e) K.H. Abdul Wachid Hasjim</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B7 -->
+                <div class="question complex" data-soal="B7" data-jawaban="a,b,d" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B7</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah yang merupakan hasil sidang pertama PPKI pada 18 Agustus 1945? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B7" value="a"><span>a) Mengesahkan UUD 1945</span></label></li>
+                        <li><label><input type="checkbox" name="B7" value="b"><span>b) Memilih Ir. Soekarno sebagai Presiden</span></label></li>
+                        <li><label><input type="checkbox" name="B7" value="c"><span>c) Membentuk BPUPKI</span></label></li>
+                        <li><label><input type="checkbox" name="B7" value="d"><span>d) Membentuk KNIP (Komite Nasional Indonesia Pusat)</span></label></li>
+                        <li><label><input type="checkbox" name="B7" value="e"><span>e) Mengumumkan Proklamasi Kemerdekaan</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B8 -->
+                <div class="question complex" data-soal="B8" data-jawaban="a,c,e" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B8</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah yang merupakan ciri-ciri norma hukum? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B8" value="a"><span>a) Bersifat memaksa</span></label></li>
+                        <li><label><input type="checkbox" name="B8" value="b"><span>b) Bersumber dari hati nurani</span></label></li>
+                        <li><label><input type="checkbox" name="B8" value="c"><span>c) Dibuat oleh lembaga negara yang berwenang</span></label></li>
+                        <li><label><input type="checkbox" name="B8" value="d"><span>d) Sanksinya berupa dosa</span></label></li>
+                        <li><label><input type="checkbox" name="B8" value="e"><span>e) Sanksinya tegas seperti denda dan penjara</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B9 -->
+                <div class="question complex" data-soal="B9" data-jawaban="b,c,d" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B9</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah yang merupakan tantangan kesatuan Indonesia di era globalisasi? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B9" value="a"><span>a) Meningkatnya semangat gotong royong</span></label></li>
+                        <li><label><input type="checkbox" name="B9" value="b"><span>b) Masuknya budaya asing yang tidak sesuai dengan nilai Pancasila</span></label></li>
+                        <li><label><input type="checkbox" name="B9" value="c"><span>c) Penyebaran hoaks dan ujaran kebencian di media sosial</span></label></li>
+                        <li><label><input type="checkbox" name="B9" value="d"><span>d) Kesenjangan pembangunan antar-daerah</span></label></li>
+                        <li><label><input type="checkbox" name="B9" value="e"><span>e) Meningkatnya kesadaran ber-Pancasila di kalangan pemuda</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal B10 -->
+                <div class="question complex" data-soal="B10" data-jawaban="a,b,c,d" data-tipe="complex">
+                    <div class="question-header">
+                        <span class="question-number complex">Soal B10</span>
+                        <span class="question-score">5 poin</span>
+                    </div>
+                    <p class="question-text">Manakah yang merupakan wujud penerapan nilai-nilai Pancasila dalam kehidupan sehari-hari di MTs? (Pilih semua yang benar)</p>
+                    <ul class="options">
+                        <li><label><input type="checkbox" name="B10" value="a"><span>a) Melaksanakan salat berjamaah di sekolah (Sila 1)</span></label></li>
+                        <li><label><input type="checkbox" name="B10" value="b"><span>b) Menjenguk teman yang sakit (Sila 2)</span></label></li>
+                        <li><label><input type="checkbox" name="B10" value="c"><span>c) Mengikuti upacara bendera dengan khidmat (Sila 3)</span></label></li>
+                        <li><label><input type="checkbox" name="B10" value="d"><span>d) Musyawarah dalam pemilihan ketua kelas (Sila 4)</span></label></li>
+                        <li><label><input type="checkbox" name="B10" value="e"><span>e) Mencontek saat ujian untuk mendapatkan nilai tinggi (Sila 5)</span></label></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- BAGIAN C: BENAR/SALAH (5 SOAL) -->
+        <!-- ============================================ -->
+        <div class="card">
+            <div class="card-header bs">✅❌ Bagian C – Benar/Salah (5 Soal × 4 poin = 20 poin)</div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    ℹ️ Tentukan apakah setiap pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong>. Setiap soal bernilai 4 poin.
+                </div>
+
+                <!-- Soal C1 -->
+                <div class="question bs" data-soal="C1" data-jawaban="benar">
+                    <div class="question-header">
+                        <span class="question-number bs">Soal C1</span>
+                        <span class="question-score">4 poin</span>
+                    </div>
+                    <div class="bs-row">
+                        <p>Pancasila resmi disahkan sebagai dasar negara pada tanggal 1 Juni 1945, bersamaan dengan pidato Ir. Soekarno.</p>
+                        <div class="bs-options">
+                            <label><input type="radio" name="C1" value="benar"><span class="benar">BENAR</span></label>
+                            <label><input type="radio" name="C1" value="salah"><span class="salah">SALAH</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal C2 -->
+                <div class="question bs" data-soal="C2" data-jawaban="salah">
+                    <div class="question-header">
+                        <span class="question-number bs">Soal C2</span>
+                        <span class="question-score">4 poin</span>
+                    </div>
+                    <div class="bs-row">
+                        <p>Norma kesopanan bersumber dari wahyu Tuhan Yang Maha Esa melalui kitab suci.</p>
+                        <div class="bs-options">
+                            <label><input type="radio" name="C2" value="benar"><span class="benar">BENAR</span></label>
+                            <label><input type="radio" name="C2" value="salah"><span class="salah">SALAH</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal C3 -->
+                <div class="question bs" data-soal="C3" data-jawaban="benar">
+                    <div class="question-header">
+                        <span class="question-number bs">Soal C3</span>
+                        <span class="question-score">4 poin</span>
+                    </div>
+                    <div class="bs-row">
+                        <p>UUD NRI 1945 telah mengalami empat kali amandemen, yaitu pada tahun 1999, 2000, 2001, dan 2002.</p>
+                        <div class="bs-options">
+                            <label><input type="radio" name="C3" value="benar"><span class="benar">BENAR</span></label>
+                            <label><input type="radio" name="C3" value="salah"><span class="salah">SALAH</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal C4 -->
+                <div class="question bs" data-soal="C4" data-jawaban="salah">
+                    <div class="question-header">
+                        <span class="question-number bs">Soal C4</span>
+                        <span class="question-score">4 poin</span>
+                    </div>
+                    <div class="bs-row">
+                        <p>Piagam Jakarta merupakan rumusan final Pancasila yang berlaku hingga saat ini tanpa ada perubahan sama sekali.</p>
+                        <div class="bs-options">
+                            <label><input type="radio" name="C4" value="benar"><span class="benar">BENAR</span></label>
+                            <label><input type="radio" name="C4" value="salah"><span class="salah">SALAH</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal C5 -->
+                <div class="question bs" data-soal="C5" data-jawaban="benar">
+                    <div class="question-header">
+                        <span class="question-number bs">Soal C5</span>
+                        <span class="question-score">4 poin</span>
+                    </div>
+                    <div class="bs-row">
+                        <p>Dalam hierarki perundang-undangan Indonesia, peraturan yang lebih rendah tidak boleh bertentangan dengan peraturan yang lebih tinggi.</p>
+                        <div class="bs-options">
+                            <label><input type="radio" name="C5" value="benar"><span class="benar">BENAR</span></label>
+                            <label><input type="radio" name="C5" value="salah"><span class="salah">SALAH</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- BAGIAN D: MENJODOHKAN (5 SOAL) -->
+        <!-- ============================================ -->
+        <div class="card">
+            <div class="card-header match">🔗 Bagian D – Menjodohkan (5 Soal × 6 poin = 30 poin)</div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    ℹ️ <strong>Jodohkan</strong> pernyataan pada kolom kiri dengan jawaban yang tepat pada kolom kanan. Setiap soal bernilai 6 poin.
+                </div>
+
+                <!-- Soal D1 -->
+                <div class="question match" data-soal="D1" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number match">Soal D1</span>
+                        <span class="question-score">6 poin</span>
+                    </div>
+                    <p class="question-text">Jodohkan pernyataan berikut dengan jawaban yang tepat:</p>
+                    <div class="match-container">
+                        <div class="match-column">
+                            <div class="match-item premise">Tanggal 1 Juni 1945 diperingati sebagai...</div>
+                        </div>
+                        <div class="match-arrow">→</div>
+                        <div class="match-column">
+                            <select class="match-select" id="D1">
+                                <option value="">Pilih jawaban...</option>
+                                <option value="a">A. Hari Pancasila</option>
+                                <option value="b">B. Hari Konstitusi</option>
+                                <option value="c">C. Hari Lahir Pancasila</option>
+                                <option value="d">D. Hari Kemerdekaan</option>
+                                <option value="e">E. Hari Pahlawan</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal D2 -->
+                <div class="question match" data-soal="D2" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number match">Soal D2</span>
+                        <span class="question-score">6 poin</span>
+                    </div>
+                    <p class="question-text">Jodohkan pernyataan berikut dengan jawaban yang tepat:</p>
+                    <div class="match-container">
+                        <div class="match-column">
+                            <div class="match-item premise">Norma yang bersumber dari Tuhan YME dan sanksinya berupa dosa adalah...</div>
+                        </div>
+                        <div class="match-arrow">→</div>
+                        <div class="match-column">
+                            <select class="match-select" id="D2">
+                                <option value="">Pilih jawaban...</option>
+                                <option value="a">A. Norma Agama</option>
+                                <option value="b">B. Norma Hukum</option>
+                                <option value="c">C. Norma Kesopanan</option>
+                                <option value="d">D. Norma Kesusilaan</option>
+                                <option value="e">E. Norma Adat</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal D3 -->
+                <div class="question match" data-soal="D3" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number match">Soal D3</span>
+                        <span class="question-score">6 poin</span>
+                    </div>
+                    <p class="question-text">Jodohkan pernyataan berikut dengan jawaban yang tepat:</p>
+                    <div class="match-container">
+                        <div class="match-column">
+                            <div class="match-item premise">Deklarasi yang menyatakan perairan antar-pulau Indonesia sebagai wilayah Indonesia disebut...</div>
+                        </div>
+                        <div class="match-arrow">→</div>
+                        <div class="match-column">
+                            <select class="match-select" id="D3">
+                                <option value="">Pilih jawaban...</option>
+                                <option value="a">A. Deklarasi Bangkok</option>
+                                <option value="b">B. Deklarasi Manila</option>
+                                <option value="c">C. Deklarasi Jakarta</option>
+                                <option value="d">D. Deklarasi Djuanda</option>
+                                <option value="e">E. Deklarasi Merdeka</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal D4 -->
+                <div class="question match" data-soal="D4" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number match">Soal D4</span>
+                        <span class="question-score">6 poin</span>
+                    </div>
+                    <p class="question-text">Jodohkan pernyataan berikut dengan jawaban yang tepat:</p>
+                    <div class="match-container">
+                        <div class="match-column">
+                            <div class="match-item premise">Panitia kecil beranggotakan 9 orang yang merumuskan Piagam Jakarta disebut...</div>
+                        </div>
+                        <div class="match-arrow">→</div>
+                        <div class="match-column">
+                            <select class="match-select" id="D4">
+                                <option value="">Pilih jawaban...</option>
+                                <option value="a">A. Panitia Delapan</option>
+                                <option value="b">B. Panitia Sembilan</option>
+                                <option value="c">C. Panitia Sepuluh</option>
+                                <option value="d">D. Panitia Perancang UUD</option>
+                                <option value="e">E. Panitia Keuangan</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soal D5 -->
+                <div class="question match" data-soal="D5" data-jawaban="e">
+                    <div class="question-header">
+                        <span class="question-number match">Soal D5</span>
+                        <span class="question-score">6 poin</span>
+                    </div>
+                    <p class="question-text">Jodohkan pernyataan berikut dengan jawaban yang tepat:</p>
+                    <div class="match-container">
+                        <div class="match-column">
+                            <div class="match-item premise">Semboyan "Bhinneka Tunggal Ika" diambil dari kitab...</div>
+                        </div>
+                        <div class="match-arrow">→</div>
+                        <div class="match-column">
+                            <select class="match-select" id="D5">
+                                <option value="">Pilih jawaban...</option>
+                                <option value="a">A. Negarakertagama</option>
+                                <option value="b">B. Arjunawiwaha</option>
+                                <option value="c">C. Bharatayudha</option>
+                                <option value="d">D. Ramayana</option>
+                                <option value="e">E. Sutasoma</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <button class="btn btn-primary btn-block" id="btnSubmit" onclick="hitungSkor()">
+                    ✉️ KIRIM JAWABAN & LIHAT HASIL
+                </button>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">Pastikan semua soal telah dijawab sebelum mengirim!</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="card">
+                <div class="card-header">📊 Hasil Ujian Tengah Semester</div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        ✅ Selamat! Anda telah menyelesaikan UTS PPKn dengan baik.
+                    </div>
+
+                    <div class="score-grid">
+                        <div class="score-box">
+                            <h3>Bagian A (PG HOTS)</h3>
+                            <div class="score-value" id="skorA">0</div>
+                            <div class="score-max">/ 100</div>
+                        </div>
+                        <div class="score-box">
+                            <h3>Bagian B (PG Kompleks)</h3>
+                            <div class="score-value" id="skorB">0</div>
+                            <div class="score-max">/ 50</div>
+                        </div>
+                        <div class="score-box">
+                            <h3>Bagian C (B/S)</h3>
+                            <div class="score-value" id="skorC">0</div>
+                            <div class="score-max">/ 20</div>
+                        </div>
+                        <div class="score-box">
+                            <h3>Bagian D (Menjodohkan)</h3>
+                            <div class="score-value" id="skorD">0</div>
+                            <div class="score-max">/ 30</div>
+                        </div>
+                    </div>
+
+                    <div class="final-grade">
+                        <h2>Nilai Akhir UTS</h2>
+                        <div class="grade-value" id="nilaiAkhir">0</div>
+                        <div class="grade-label" id="gradeLabel">-</div>
+                    </div>
+
+                    <div id="reviewSection"></div>
+
+                    <div class="button-group">
+                        <button class="btn btn-success" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+                        <button class="btn btn-warning" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+                        <button class="btn btn-info" onclick="kirimEmail()">✉️ Kirim Email Guru</button>
+                        <button class="btn btn-secondary" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="nav-footer">
+        <a href="7.html" class="prev">⬅ Bab 7 (UH)</a>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="9.html">Bab 9 (UAS 1) →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Pendidikan Pancasila dan Kewarganegaraan</h4>
+                <p style="font-size: 0.9rem;">Buku pegangan untuk siswa MTsN 6 Agam dalam mempelajari nilai-nilai Pancasila dan kewarganegaraan.</p>
+            </div>
+            <div>
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="mailto:yulizarspd05@gmail.com">yulizarspd05@gmail.com</a>
+                <a href="#">MTsN 6 Agam</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 YULIZAR, S.Pd - MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Kunci jawaban
+        const kunciJawaban = {
+            // Bagian A: Pilihan Ganda HOTS
+            A1: 'c', A2: 'b', A3: 'd', A4: 'a', A5: 'c',
+            A6: 'b', A7: 'd', A8: 'a', A9: 'c', A10: 'b',
+            A11: 'd', A12: 'a', A13: 'c', A14: 'b', A15: 'd',
+            A16: 'a', A17: 'c', A18: 'b', A19: 'd', A20: 'a',
+            // Bagian B: PG Kompleks (jawaban bisa lebih dari satu)
+            B1: ['a', 'b', 'd'],
+            B2: ['a', 'c', 'd'],
+            B3: ['b', 'c', 'e'],
+            B4: ['a', 'b', 'c'],
+            B5: ['a', 'c', 'd'],
+            B6: ['b', 'd', 'e'],
+            B7: ['a', 'b', 'd'],
+            B8: ['a', 'c', 'e'],
+            B9: ['b', 'c', 'd'],
+            B10: ['a', 'b', 'c', 'd'],
+            // Bagian C: Benar/Salah
+            C1: 'benar', C2: 'salah', C3: 'benar', C4: 'salah', C5: 'benar',
+            // Bagian D: Menjodohkan
+            D1: 'c', D2: 'a', D3: 'd', D4: 'b', D5: 'e'
+        };
+
+        // Set tanggal hari ini
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        // Timer 120 menit
+        let waktuSisa = 120 * 60; // dalam detik
+        let timerInterval;
+
+        function mulaiTimer() {
+            timerInterval = setInterval(() => {
+                waktuSisa--;
+                const menit = Math.floor(waktuSisa / 60);
+                const detik = waktuSisa % 60;
+                document.getElementById('timer').textContent = 
+                    `${menit.toString().padStart(2, '0')}:${detik.toString().padStart(2, '0')}`;
+                
+                if (waktuSisa <= 300) { // 5 menit terakhir
+                    document.getElementById('timerBar').classList.add('warning');
+                }
+                
+                if (waktuSisa <= 0) {
+                    clearInterval(timerInterval);
+                    alert('⏰ Waktu habis! Jawaban akan otomatis dikirim.');
+                    hitungSkor();
+                }
+            }, 1000);
+        }
+
+        // Progress bar
+        function updateProgress() {
+            let terjawab = 0;
+            const total = 40;
+
+            // Bagian A (20 PG)
+            for (let i = 1; i <= 20; i++) {
+                if (document.querySelector(`input[name="A${i}"]:checked`)) terjawab++;
+            }
+            // Bagian B (10 PG Kompleks)
+            for (let i = 1; i <= 10; i++) {
+                if (document.querySelectorAll(`input[name="B${i}"]:checked`).length > 0) terjawab++;
+            }
+            // Bagian C (5 B/S)
+            for (let i = 1; i <= 5; i++) {
+                if (document.querySelector(`input[name="C${i}"]:checked`)) terjawab++;
+            }
+            // Bagian D (5 Menjodohkan)
+            for (let i = 1; i <= 5; i++) {
+                if (document.getElementById(`D${i}`).value) terjawab++;
+            }
+
+            const persen = (terjawab / total) * 100;
+            document.getElementById('progressBar').style.width = persen + '%';
+            document.getElementById('progressText').textContent = `${terjawab} / ${total} soal dijawab`;
+        }
+
+        // Event listener untuk update progress
+        document.addEventListener('change', updateProgress);
+
+        // Fungsi hitung skor
+        function hitungSkor() {
+            clearInterval(timerInterval);
+
+            // Validasi data siswa
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            const kelas = document.getElementById('kelas').value;
+
+            if (!nama || !nis || !kelas) {
+                alert('⚠️ Mohon lengkapi data siswa (Nama, NIS, dan Kelas) terlebih dahulu!');
+                mulaiTimer();
+                return;
+            }
+
+            // Hitung skor Bagian A (20 soal × 5 poin = 100)
+            let skorA = 0;
+            let reviewHTML = '<h3 style="margin: 1.5rem 0 1rem; color: var(--primary-color);">📝 Pembahasan Bagian A - Pilihan Ganda HOTS:</h3>';
+            
+            for (let i = 1; i <= 20; i++) {
+                const key = `A${i}`;
+                const soal = document.querySelector(`[data-soal="${key}"]`);
+                const jawabanBenar = kunciJawaban[key];
+                const pilihan = document.querySelector(`input[name="${key}"]:checked`);
+
+                soal.querySelectorAll('.options label').forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                });
+
+                const labelBenar = soal.querySelector(`input[value="${jawabanBenar}"]`).parentElement;
+                labelBenar.classList.add('correct');
+
+                if (pilihan) {
+                    if (pilihan.value === jawabanBenar) {
+                        skorA += 5;
+                        reviewHTML += `<div class="review-item correct"><strong>Soal A${i}:</strong> ✅ BENAR (Jawaban: ${jawabanBenar.toUpperCase()})</div>`;
+                    } else {
+                        pilihan.parentElement.classList.add('incorrect');
+                        reviewHTML += `<div class="review-item incorrect"><strong>Soal A${i}:</strong> ❌ SALAH (Jawaban Anda: ${pilihan.value.toUpperCase()} | Benar: ${jawabanBenar.toUpperCase()})</div>`;
+                    }
+                } else {
+                    reviewHTML += `<div class="review-item incorrect"><strong>Soal A${i}:</strong> ⚠️ TIDAK DIJAWAB (Benar: ${jawabanBenar.toUpperCase()})</div>`;
+                }
+            }
+
+            // Hitung skor Bagian B (10 soal × 5 poin = 50)
+            let skorB = 0;
+            reviewHTML += '<h3 style="margin: 1.5rem 0 1rem; color: #6a1b9a;">☑️ Pembahasan Bagian B - PG Kompleks:</h3>';
+            
+            for (let i = 1; i <= 10; i++) {
+                const key = `B${i}`;
+                const jawabanBenar = kunciJawaban[key].sort();
+                const pilihan = Array.from(document.querySelectorAll(`input[name="${key}"]:checked`))
+                    .map(cb => cb.value).sort();
+
+                const soal = document.querySelector(`[data-soal="${key}"]`);
+                soal.querySelectorAll('.options label').forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                });
+
+                jawabanBenar.forEach(val => {
+                    const labelBenar = soal.querySelector(`input[value="${val}"]`).parentElement;
+                    labelBenar.classList.add('correct');
+                });
+
+                pilihan.forEach(val => {
+                    if (!jawabanBenar.includes(val)) {
+                        const labelSalah = soal.querySelector(`input[value="${val}"]`).parentElement;
+                        labelSalah.classList.add('incorrect');
+                    }
+                });
+
+                const isCorrect = JSON.stringify(pilihan) === JSON.stringify(jawabanBenar);
+                if (isCorrect) {
+                    skorB += 5;
+                    reviewHTML += `<div class="review-item correct"><strong>Soal B${i}:</strong> ✅ BENAR (Jawaban: ${jawabanBenar.join(', ').toUpperCase()})</div>`;
+                } else {
+                    reviewHTML += `<div class="review-item incorrect"><strong>Soal B${i}:</strong> ❌ SALAH (Jawaban Anda: ${pilihan.join(', ').toUpperCase() || '-'} | Benar: ${jawabanBenar.join(', ').toUpperCase()})</div>`;
+                }
+            }
+
+            // Hitung skor Bagian C (5 soal × 4 poin = 20)
+            let skorC = 0;
+            reviewHTML += '<h3 style="margin: 1.5rem 0 1rem; color: #00695c;">✅❌ Pembahasan Bagian C - Benar/Salah:</h3>';
+            
+            for (let i = 1; i <= 5; i++) {
+                const key = `C${i}`;
+                const jawabanBenar = kunciJawaban[key];
+                const pilihan = document.querySelector(`input[name="${key}"]:checked`);
+
+                const soal = document.querySelector(`[data-soal="${key}"]`);
+                soal.querySelectorAll('.bs-row label').forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                });
+
+                if (pilihan) {
+                    const labelPilihan = pilihan.parentElement;
+                    if (pilihan.value === jawabanBenar) {
+                        skorC += 4;
+                        labelPilihan.classList.add('correct');
+                        reviewHTML += `<div class="review-item correct"><strong>Soal C${i}:</strong> ✅ BENAR (Jawaban: ${jawabanBenar.toUpperCase()})</div>`;
+                    } else {
+                        labelPilihan.classList.add('incorrect');
+                        const labelBenar = soal.querySelector(`input[value="${jawabanBenar}"]`).parentElement;
+                        labelBenar.classList.add('correct');
+                        reviewHTML += `<div class="review-item incorrect"><strong>Soal C${i}:</strong> ❌ SALAH (Jawaban Anda: ${pilihan.value.toUpperCase()} | Benar: ${jawabanBenar.toUpperCase()})</div>`;
+                    }
+                } else {
+                    reviewHTML += `<div class="review-item incorrect"><strong>Soal C${i}:</strong> ⚠️ TIDAK DIJAWAB (Benar: ${jawabanBenar.toUpperCase()})</div>`;
+                }
+            }
+
+            // Hitung skor Bagian D (5 soal × 6 poin = 30)
+            let skorD = 0;
+            reviewHTML += '<h3 style="margin: 1.5rem 0 1rem; color: #e65100;">🔗 Pembahasan Bagian D - Menjodohkan:</h3>';
+            
+            for (let i = 1; i <= 5; i++) {
+                const key = `D${i}`;
+                const jawabanBenar = kunciJawaban[key];
+                const pilihan = document.getElementById(key).value;
+
+                if (pilihan === jawabanBenar) {
+                    skorD += 6;
+                    reviewHTML += `<div class="review-item correct"><strong>Soal D${i}:</strong> ✅ BENAR (Jawaban: ${jawabanBenar.toUpperCase()})</div>`;
+                } else {
+                    reviewHTML += `<div class="review-item incorrect"><strong>Soal D${i}:</strong> ❌ SALAH (Jawaban Anda: ${pilihan.toUpperCase() || '-'} | Benar: ${jawabanBenar.toUpperCase()})</div>`;
+                }
+            }
+
+            const skorTotal = skorA + skorB + skorC + skorD;
+            const nilaiAkhir = Math.round((skorTotal / 200) * 100);
+
+            let gradeLabel = '';
+            if (nilaiAkhir >= 85) gradeLabel = '🏆 Sangat Baik (A)';
+            else if (nilaiAkhir >= 75) gradeLabel = '🥇 Baik (B)';
+            else if (nilaiAkhir >= 65) gradeLabel = '🥈 Cukup (C)';
+            else if (nilaiAkhir >= 55) gradeLabel = '🥉 Kurang (D)';
+            else gradeLabel = '⚠️ Perlu Perbaikan (E)';
+
+            document.getElementById('skorA').textContent = skorA;
+            document.getElementById('skorB').textContent = skorB;
+            document.getElementById('skorC').textContent = skorC;
+            document.getElementById('skorD').textContent = skorD;
+            document.getElementById('nilaiAkhir').textContent = nilaiAkhir;
+            document.getElementById('gradeLabel').textContent = gradeLabel;
+            document.getElementById('reviewSection').innerHTML = reviewHTML;
+
+            document.getElementById('resultsSection').classList.add('show');
+            document.getElementById('btnSubmit').disabled = true;
+            document.getElementById('btnSubmit').textContent = '✅ Jawaban Telah Dinilai';
+
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+
+            window.hasilUjian = {
+                nama, nis, kelas,
+                tanggal: document.getElementById('tanggal').value,
+                skorA, skorB, skorC, skorD, skorTotal, nilaiAkhir, gradeLabel
+            };
+        }
+
+        // Fungsi unduh PDF
+        function unduhPDF() {
+            if (!window.hasilUjian) {
+                alert('⚠️ Silakan kirim jawaban terlebih dahulu!');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const h = window.hasilUjian;
+
+            doc.setFillColor(200, 16, 46);
+            doc.rect(0, 0, 210, 30, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(16);
+            doc.text('UJIAN TENGAH SEMESTER (UTS)', 105, 12, { align: 'center' });
+            doc.setFontSize(12);
+            doc.text('Pendidikan Pancasila dan Kewarganegaraan', 105, 20, { align: 'center' });
+            doc.setFontSize(9);
+            doc.text('Materi: Bab 1 - Sejarah Kelahiran Pancasila & Bab 2 - Norma dan UUD NRI 1945', 105, 26, { align: 'center' });
+
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+            let y = 40;
+            doc.text('DATA SISWA', 14, y);
+            y += 6;
+            doc.setFontSize(10);
+            doc.text(`Nama Lengkap : ${h.nama}`, 14, y); y += 6;
+            doc.text(`NIS          : ${h.nis}`, 14, y); y += 6;
+            doc.text(`Kelas        : ${h.kelas}`, 14, y); y += 6;
+            doc.text(`Tanggal      : ${h.tanggal}`, 14, y); y += 10;
+
+            doc.setFillColor(255, 215, 0);
+            doc.rect(14, y, 182, 35, 'F');
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+            doc.text('HASIL PENILAIAN', 105, y + 6, { align: 'center' });
+            doc.setFontSize(10);
+            doc.text(`Bagian A (PG HOTS)     : ${h.skorA} / 100`, 105, y + 13, { align: 'center' });
+            doc.text(`Bagian B (PG Kompleks) : ${h.skorB} / 50`, 105, y + 19, { align: 'center' });
+            doc.text(`Bagian C (Benar/Salah) : ${h.skorC} / 20`, 105, y + 25, { align: 'center' });
+            doc.text(`Bagian D (Menjodohkan) : ${h.skorD} / 30`, 105, y + 31, { align: 'center' });
+            y += 45;
+
+            doc.setFontSize(14);
+            doc.setTextColor(200, 16, 46);
+            doc.text(`Skor Total : ${h.skorTotal} / 200`, 105, y, { align: 'center' });
+            y += 8;
+            doc.setFontSize(18);
+            doc.text(`Nilai Akhir : ${h.nilaiAkhir}`, 105, y, { align: 'center' });
+            y += 8;
+            doc.setFontSize(12);
+            doc.text(h.gradeLabel, 105, y, { align: 'center' });
+
+            y += 20;
+            doc.setFontSize(10);
+            doc.text('Agam, ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }), 140, y);
+            y += 5;
+            doc.text('Guru PPKn,', 140, y);
+            y += 25;
+            doc.text('YULIZAR, S.Pd', 140, y);
+
+            doc.save(`UTS-PPKn-${h.nama.replace(/\s+/g, '_')}.pdf`);
+        }
+
+        // Fungsi unduh skor
+        function unduhSkor() {
+            unduhPDF();
+        }
+
+        // Fungsi kirim email
+        function kirimEmail() {
+            if (!window.hasilUjian) {
+                alert('⚠️ Silakan kirim jawaban terlebih dahulu!');
+                return;
+            }
+
+            const h = window.hasilUjian;
+            const subject = encodeURIComponent(`Hasil UTS PPKn - ${h.nama} (${h.kelas})`);
+            const body = encodeURIComponent(
+                `Yth. Bapak YULIZAR, S.Pd\n\n` +
+                `Berikut adalah hasil Ujian Tengah Semester PPKn:\n\n` +
+                `DATA SISWA\n` +
+                `Nama  : ${h.nama}\n` +
+                `NIS   : ${h.nis}\n` +
+                `Kelas : ${h.kelas}\n` +
+                `Tanggal: ${h.tanggal}\n\n` +
+                `HASIL PENILAIAN\n` +
+                `Bagian A (PG HOTS)     : ${h.skorA} / 100\n` +
+                `Bagian B (PG Kompleks) : ${h.skorB} / 50\n` +
+                `Bagian C (Benar/Salah) : ${h.skorC} / 20\n` +
+                `Bagian D (Menjodohkan) : ${h.skorD} / 30\n` +
+                `Total Skor             : ${h.skorTotal} / 200\n` +
+                `Nilai Akhir            : ${h.nilaiAkhir}\n` +
+                `Predikat               : ${h.gradeLabel}\n\n` +
+                `Hormat saya,\n${h.nama}\n` +
+                `MTsN 6 Agam`
+            );
+
+            window.location.href = `mailto:yulizarspd05@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        // Fungsi mulai ulang
+        function mulaiUlang() {
+            if (!confirm('⚠️ Yakin ingin memulai ulang? Semua jawaban akan dihapus.')) return;
+
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.options label, .bs-row label').forEach(l => l.classList.remove('correct', 'incorrect'));
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`D${i}`).value = '';
+            }
+
+            document.getElementById('nama').value = '';
+            document.getElementById('nis').value = '';
+            document.getElementById('kelas').value = '';
+            document.getElementById('tanggal').valueAsDate = new Date();
+
+            document.getElementById('resultsSection').classList.remove('show');
+            document.getElementById('btnSubmit').disabled = false;
+            document.getElementById('btnSubmit').textContent = '✉️ KIRIM JAWABAN & LIHAT HASIL';
+
+            window.hasilUjian = null;
+            updateProgress();
+
+            waktuSisa = 120 * 60;
+            document.getElementById('timerBar').classList.remove('warning');
+            mulaiTimer();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mulai timer saat halaman dimuat
+        mulaiTimer();
+    </script>
+
+</body>
+</html>

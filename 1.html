@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1 - Sejarah Kelahiran Pancasila | Pendidikan Pancasila dan Kewarganegaraan</title>
+    <style>
+        :root {
+            --primary-color: #C8102E;
+            --secondary-color: #FFD700;
+            --dark-color: #222222;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+        nav h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--light-color);
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Bab */
+        .bab-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .bab-hero .label {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .bab-hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .bab-hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: auto;
+            opacity: 0.95;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 2rem;
+            background: var(--light-color);
+        }
+        .action-buttons a {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-home {
+            background: var(--dark-color);
+            color: white;
+        }
+        .btn-home:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+        .btn-quiz {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4);
+        }
+        .btn-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Content */
+        .content {
+            max-width: 900px;
+            margin: auto;
+            padding: 3rem 2rem;
+        }
+        .content h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 1.6rem;
+        }
+        .content h3 {
+            color: var(--dark-color);
+            margin: 1.8rem 0 0.8rem;
+            font-size: 1.3rem;
+        }
+        .content h4 {
+            color: var(--primary-color);
+            margin: 1.2rem 0 0.5rem;
+            font-size: 1.1rem;
+        }
+        .content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .content ul, .content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+        .highlight-box strong {
+            color: var(--primary-color);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+        .info-box strong {
+            color: #0d47a1;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        .quote-box .author {
+            display: block;
+            text-align: right;
+            font-weight: bold;
+            font-style: normal;
+            margin-top: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid var(--primary-color);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background: var(--secondary-color);
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+        }
+        .timeline-item .date {
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Table */
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .content table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+        .content table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+        .content table tr:nth-child(even) {
+            background: var(--light-color);
+        }
+
+        /* Exam Tips */
+        .exam-tips {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px dashed var(--primary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+        .exam-tips h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .exam-tips ul {
+            margin-left: 1.5rem;
+        }
+
+        /* Navigation Footer */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--light-color);
+            border-top: 3px solid var(--primary-color);
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .nav-footer a {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-footer a:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        .nav-footer a.prev {
+            background: #666;
+        }
+
+        /* Main Footer */
+        footer {
+            background: var(--dark-color);
+            color: #ccc;
+            padding: 2rem;
+            text-align: center;
+        }
+        footer h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        footer .footer-content {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        footer h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+        footer .copyright {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bab-hero h1 {
+                font-size: 1.6rem;
+            }
+            .content h2 {
+                font-size: 1.3rem;
+            }
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul li a {
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <h2>PPKn MTsN 6 Agam</h2>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a> &raquo; <a href="index.html#bab">Daftar Bab</a> &raquo; <strong>Bab 1 - Sejarah Kelahiran Pancasila</strong>
+    </div>
+
+    <!-- Hero Bab -->
+    <header class="bab-hero">
+        <span class="label">BAB 1</span>
+        <h1>Sejarah Kelahiran Pancasila</h1>
+        <p>Menelusuri perjalanan sejarah perumusan dasar negara Indonesia, mulai dari pembentukan BPUPKI, sidang-sidang perumusan, hingga lahirnya Pancasila sebagai dasar negara dan pandangan hidup bangsa Indonesia.</p>
+    </header>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <a href="index.html" class="btn-home">🏠 Beranda</a>
+        <a href="uji-formatif-1.html" class="btn-quiz">📝 Uji Formatif Bab 1</a>
+    </div>
+
+    <!-- Content -->
+    <article class="content">
+
+        <h2>A. Pendahuluan</h2>
+        <p>Pancasila merupakan dasar negara, pandangan hidup bangsa, dan ideologi nasional Indonesia. Kelahiran Pancasila tidak terlepas dari sejarah perjuangan bangsa Indonesia dalam meraih kemerdekaan. Pemahaman tentang sejarah kelahiran Pancasila sangat penting agar setiap warga negara, khususnya siswa, dapat menghargai, memahami, dan mengamalkan nilai-nilai luhur yang terkandung di dalamnya.</p>
+        <p>Pada bab ini, kita akan mempelajari secara kronologis proses perumusan Pancasila mulai dari masa penjajahan Jepang, pembentukan BPUPKI, sidang-sidang perumusan dasar negara, hingga disahkannya Pancasila sebagai dasar negara Republik Indonesia.</p>
+
+        <div class="highlight-box">
+            <strong>🎯 Tujuan Pembelajaran:</strong>
+            <ul style="margin-top: 0.5rem;">
+                <li>Memahami latar belakang sejarah kelahiran Pancasila</li>
+                <li>Menjelaskan proses perumusan Pancasila oleh BPUPKI</li>
+                <li>Mengidentifikasi tokoh-tokoh perumus Pancasila</li>
+                <li>Memaknai Piagam Jakarta dan pengesahan Pancasila</li>
+                <li>Menghayati nilai-nilai kepahlawanan para pendiri bangsa</li>
+            </ul>
+        </div>
+
+        <h2>B. Latar Belakang Sejarah</h2>
+        <h3>1. Keadaan Jepang Menjelang Akhir Perang</h3>
+        <p>Pada tahun 1944, posisi Jepang dalam Perang Pasifik semakin terdesak oleh pasukan Sekutu. Untuk mendapatkan dukungan dari bangsa Indonesia, Perdana Menteri Koisō (Koiso) pada tanggal 7 September 1944 mengumumkan janji kemerdekaan di kemudian hari (<em>syōrai ni shite</em>) kepada bangsa Indonesia. Janji ini dikenal dengan <strong>Janji Koiso</strong>.</p>
+        <p>Untuk merealisasikan janji tersebut, pada tanggal 1 Maret 1945, Letnan Jenderal Kumakichi Harada, Panglima Tentara ke-16 Jepang di Jawa, mengumumkan pembentukan <strong>Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia (BPUPKI)</strong> atau dalam bahasa Jepang disebut <em>Dokuritsu Junbi Coosakai</em>.</p>
+
+        <h3>2. Pembentukan BPUPKI</h3>
+        <p>BPUPKI resmi dibentuk pada tanggal <strong>29 April 1945</strong> (bertepatan dengan hari ulang tahun Kaisar Hirohito). Badan ini bertugas menyelidiki dan mempersiapkan hal-hal penting yang berhubungan dengan aspek politik, ekonomi, tata pemerintahan, dan hal lain yang diperlukan untuk pembentukan negara Indonesia merdeka.</p>
+
+        <div class="info-box">
+            <strong>📌 Susunan BPUPKI:</strong>
+            <ul style="margin-top: 0.5rem;">
+                <li><strong>Ketua:</strong> Dr. K.R.T. Radjiman Wedyodiningrat</li>
+                <li><strong>Ketua Muda 1:</strong> Ichibangase Yosio (Jepang)</li>
+                <li><strong>Ketua Muda 2:</strong> R.P. Soeroso</li>
+                <li><strong>Jumlah Anggota:</strong> 67 orang (60 orang Indonesia + 7 orang Jepang)</li>
+            </ul>
+        </div>
+
+        <h2>C. Sidang BPUPKI Pertama (29 Mei – 1 Juni 1945)</h2>
+        <p>Sidang pertama BPUPKI dilaksanakan di Gedung <em>Chuo Sangi In</em> (sekarang Gedung Pancasila), Jalan Pejambon, Jakarta. Agenda utama sidang ini adalah merumuskan <strong>dasar negara Indonesia merdeka</strong>. Dalam sidang ini, tiga tokoh utama menyampaikan gagasan mereka tentang dasar negara:</p>
+
+        <h3>1. Mr. Mohammad Yamin (29 Mei 1945)</h3>
+        <p>Mr. Mohammad Yamin menyampaikan usulan dasar negara secara lisan dan tertulis. Usulan lisan beliau terdiri atas lima asas:</p>
+        <ol>
+            <li>Peri Kebangsaan</li>
+            <li>Peri Kemanusiaan</li>
+            <li>Peri Ketuhanan</li>
+            <li>Peri Kerakyatan</li>
+            <li>Kesejahteraan Rakyat</li>
+        </ol>
+
+        <h3>2. Prof. Dr. Soepomo (31 Mei 1945)</h3>
+        <p>Prof. Dr. Soepomo mengemukakan gagasan tentang dasar negara Indonesia merdeka berdasarkan paham <em>integralistik</em> (persatuan). Usulan beliau terdiri atas lima prinsip:</p>
+        <ol>
+            <li>Persatuan</li>
+            <li>Kekeluargaan</li>
+            <li>Keseimbangan Lahir dan Batin</li>
+            <li>Musyawarah</li>
+            <li>Keadilan Rakyat</li>
+        </ol>
+
+        <h3>3. Ir. Soekarno (1 Juni 1945)</h3>
+        <p>Pada tanggal <strong>1 Juni 1945</strong>, Ir. Soekarno menyampaikan pidato bersejarah tentang dasar negara Indonesia merdeka. Dalam pidatonya, beliau mengusulkan lima prinsip dasar negara yang beliau beri nama <strong>"Pancasila"</strong> atas saran seorang ahli bahasa (Muhammad Yamin):</p>
+
+        <div class="quote-box">
+            <p>1. Kebangsaan Indonesia (Nasionalisme)</p>
+            <p>2. Internasionalisme atau Peri Kemanusiaan</p>
+            <p>3. Mufakat atau Demokrasi</p>
+            <p>4. Kesejahteraan Sosial</p>
+            <p>5. Ketuhanan yang Berkebudayaan</p>
+            <span class="author">— Ir. Soekarno, 1 Juni 1945</span>
+        </div>
+
+        <p>Soekarno juga menawarkan bahwa kelima sila tersebut dapat diperas menjadi <strong>Trisila</strong> (tiga sila): Sosionasionalisme, Sosiodemokrasi, dan Ketuhanan. Dan jika diperas lagi menjadi <strong>Ekasila</strong>, yaitu <em>Gotong Royong</em>.</p>
+
+        <div class="highlight-box">
+            <strong>📅 Peristiwa Penting:</strong> Tanggal <strong>1 Juni 1945</strong> kemudian ditetapkan sebagai <strong>Hari Lahir Pancasila</strong> berdasarkan Keputusan Presiden RI No. 24 Tahun 2016.
+        </div>
+
+        <h2>D. Pembentukan Panitia Sembilan</h2>
+        <p>Setelah sidang pertama BPUPKI berakhir, belum tercapai kesepakatan tentang dasar negara. Terdapat perbedaan pandangan antara golongan <strong>nasionalis</strong> dan golongan <strong>Islam</strong>, khususnya mengenai sila Ketuhanan. Untuk menjembatani perbedaan tersebut, dibentuklah panitia kecil beranggotakan sembilan orang yang dikenal dengan <strong>Panitia Sembilan</strong>.</p>
+
+        <h3>Anggota Panitia Sembilan:</h3>
+        <ol>
+            <li>Ir. Soekarno (Ketua)</li>
+            <li>Drs. Mohammad Hatta (Wakil Ketua)</li>
+            <li>Mr. A.A. Maramis</li>
+            <li>Abikoesno Tjokrosoejoso</li>
+            <li>Abdoel Kahar Moezakir</li>
+            <li>H. Agus Salim</li>
+            <li>Mr. Achmad Soebardjo</li>
+            <li>K.H. Abdul Wachid Hasjim</li>
+            <li>Mr. Mohammad Yamin</li>
+        </ol>
+
+        <h2>E. Piagam Jakarta (Jakarta Charter) – 22 Juni 1945</h2>
+        <p>Pada tanggal <strong>22 Juni 1945</strong>, Panitia Sembilan berhasil merumuskan naskah yang dikenal dengan <strong>Piagam Jakarta</strong> atau <em>Jakarta Charter</em>. Dalam Piagam Jakarta terdapat rumusan dasar negara yang terdiri atas lima sila:</p>
+
+        <ol>
+            <li>Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya menurut dasar kemanusiaan yang adil dan beradab</li>
+            <li>Kemanusiaan yang adil dan beradab</li>
+            <li>Persatuan Indonesia</li>
+            <li>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan</li>
+            <li>Keadilan sosial bagi seluruh rakyat Indonesia</li>
+        </ol>
+
+        <div class="info-box">
+            <strong>⚠️ Catatan Penting:</strong> Sila pertama Piagam Jakarta kemudian diubah pada sidang PPKI tanggal 18 Agustus 1945 menjadi <strong>"Ketuhanan Yang Maha Esa"</strong> demi menjaga persatuan dan kesatuan bangsa Indonesia yang majemuk.
+        </div>
+
+        <h2>F. Sidang BPUPKI Kedua (10 – 17 Juli 1945)</h2>
+        <p>Sidang kedua BPUPKI membahas rancangan Undang-Undang Dasar, wilayah negara, dan kewarganegaraan. Dalam sidang ini, disepakati tiga poin penting:</p>
+        <ol>
+            <li><strong>Daerah Indonesia Merdeka:</strong> bekas wilayah Hindia Belanda</li>
+            <li><strong>Kewarganegaraan:</strong> berdasarkan asas <em>ius soli</em> (tempat lahir)</li>
+            <li><strong>Rancangan UUD:</strong> disetujui dengan memuat rumusan dasar negara</li>
+        </ol>
+        <p>Pada sidang ini, Mr. Soepomo menyampaikan laporan tentang rancangan Undang-Undang Dasar yang di dalamnya terdapat rumusan dasar negara yang bersumber dari Piagam Jakarta.</p>
+
+        <h2>G. Pembubaran BPUPKI dan Pembentukan PPKI</h2>
+        <p>Pada tanggal <strong>7 Agustus 1945</strong>, BPUPKI dibubarkan karena dianggap telah menyelesaikan tugasnya. Sebagai gantinya, dibentuklah <strong>Panitia Persiapan Kemerdekaan Indonesia (PPKI)</strong> atau <em>Dokuritsu Junbi Inkai</em> yang diketuai oleh <strong>Ir. Soekarno</strong>.</p>
+        <p>Tugas utama PPKI adalah:</p>
+        <ul>
+            <li>Menerima kemerdekaan dari pemerintah Jepang</li>
+            <li>Menyiapkan segala sesuatu yang diperlukan untuk pembentukan negara Indonesia merdeka</li>
+        </ul>
+
+        <h2>H. Pengesahan Pancasila sebagai Dasar Negara (18 Agustus 1945)</h2>
+        <p>Setelah Proklamasi Kemerdekaan pada tanggal 17 Agustus 1945, pada tanggal <strong>18 Agustus 1945</strong> PPKI mengadakan sidang pertama dengan hasil:</p>
+        <ol>
+            <li>Mengesahkan <strong>Undang-Undang Dasar 1945</strong> sebagai konstitusi negara</li>
+            <li>Memilih <strong>Ir. Soekarno</strong> sebagai Presiden dan <strong>Drs. Mohammad Hatta</strong> sebagai Wakil Presiden</li>
+            <li>Membentuk <strong>KNIP</strong> (Komite Nasional Indonesia Pusat) untuk membantu Presiden</li>
+        </ol>
+        <p>Dalam UUD 1945, tepatnya pada <strong>Pembukaan alinea ke-4</strong>, tercantum rumusan resmi Pancasila sebagai dasar negara:</p>
+
+        <div class="highlight-box">
+            <strong>📜 Rumusan Resmi Pancasila (Pembukaan UUD 1945):</strong>
+            <ol style="margin-top: 0.5rem;">
+                <li>Ketuhanan Yang Maha Esa</li>
+                <li>Kemanusiaan yang adil dan beradab</li>
+                <li>Persatuan Indonesia</li>
+                <li>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan</li>
+                <li>Keadilan sosial bagi seluruh rakyat Indonesia</li>
+            </ol>
+        </div>
+
+        <h2>I. Perbandingan Rumusan Pancasila</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Rumusan Mr. Yamin</th>
+                    <th>Rumusan Soepomo</th>
+                    <th>Rumusan Soekarno</th>
+                    <th>Pancasila Resmi (UUD 1945)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Peri Kebangsaan</td>
+                    <td>Persatuan</td>
+                    <td>Kebangsaan</td>
+                    <td>Ketuhanan Yang Maha Esa</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Peri Kemanusiaan</td>
+                    <td>Kekeluargaan</td>
+                    <td>Internasionalisme</td>
+                    <td>Kemanusiaan yang adil dan beradab</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Peri Ketuhanan</td>
+                    <td>Keseimbangan Lahir Batin</td>
+                    <td>Mufakat/Demokrasi</td>
+                    <td>Persatuan Indonesia</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Peri Kerakyatan</td>
+                    <td>Musyawarah</td>
+                    <td>Kesejahteraan Sosial</td>
+                    <td>Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Kesejahteraan Rakyat</td>
+                    <td>Keadilan Rakyat</td>
+                    <td>Ketuhanan yang Berkebudayaan</td>
+                    <td>Keadilan sosial bagi seluruh rakyat Indonesia</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>J. Makna Sejarah Kelahiran Pancasila</h2>
+        <p>Sejarah kelahiran Pancasila mengandung makna yang sangat dalam bagi bangsa Indonesia:</p>
+        <ol>
+            <li><strong>Pancasila sebagai hasil pemikiran kolektif bangsa</strong> – bukan karya satu orang, melainkan hasil musyawarah para pendiri bangsa.</li>
+            <li><strong>Pancasila sebagai kristalisasi nilai-nilai luhur</strong> – digali dari budaya, adat istiadat, dan agama yang hidup di Nusantara.</li>
+            <li><strong>Pancasila sebagai titik temu</strong> – menjembatani perbedaan antara golongan nasionalis dan Islam demi persatuan.</li>
+            <li><strong>Pancasila sebagai dasar negara yang kokoh</strong> – mampu menyatukan keberagaman suku, agama, ras, dan budaya Indonesia.</li>
+        </ol>
+
+        <h2>K. Relevansi untuk Siswa MTs</h2>
+        <p>Sebagai siswa Madrasah Tsanawiyah, pemahaman tentang sejarah kelahiran Pancasila memiliki relevansi yang penting:</p>
+        <ul>
+            <li>Menanamkan rasa cinta tanah air (<em>hubbul wathan minal iman</em>)</li>
+            <li>Memahami bahwa Pancasila sejalan dengan nilai-nilai Islam seperti musyawarah, keadilan, dan kemanusiaan</li>
+            <li>Menghargai jasa para pahlawan yang telah merumuskan dasar negara</li>
+            <li>Mengamalkan nilai-nilai Pancasila dalam kehidupan sehari-hari di lingkungan madrasah dan masyarakat</li>
+        </ul>
+
+        <div class="exam-tips">
+            <h3>📝 Poin Penting untuk Ujian:</h3>
+            <ul>
+                <li>Hafalkan urutan tanggal penting: 1 Maret (pembentukan BPUPKI), 29 April (pelantikan BPUPKI), 29 Mei-1 Juni (sidang pertama), 22 Juni (Piagam Jakarta), 18 Agustus (pengesahan Pancasila)</li>
+                <li>Kenali tiga tokoh perumus dasar negara: Mr. Mohammad Yamin, Prof. Dr. Soepomo, Ir. Soekarno</li>
+                <li>Pahami perbedaan rumusan Pancasila dari masa ke masa</li>
+                <li>Ingat anggota Panitia Sembilan dan perannya</li>
+                <li>Pahami alasan perubahan sila pertama Piagam Jakarta</li>
+                <li>Siapkan contoh nilai-nilai Pancasila dalam kehidupan sehari-hari</li>
+                <li>Hafalkan rumusan Pancasila yang benar sesuai Pembukaan UUD 1945 alinea ke-4</li>
+            </ul>
+        </div>
+
+        <h2>L. Garis Waktu Sejarah Kelahiran Pancasila</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="date">7 September 1944</span>
+                Janji Koiso – Jepang menjanjikan kemerdekaan kepada Indonesia
+            </div>
+            <div class="timeline-item">
+                <span class="date">1 Maret 1945</span>
+                Pengumuman pembentukan BPUPKI oleh Letjen Harada
+            </div>
+            <div class="timeline-item">
+                <span class="date">29 April 1945</span>
+                Pelantikan anggota BPUPKI
+            </div>
+            <div class="timeline-item">
+                <span class="date">29 Mei – 1 Juni 1945</span>
+                Sidang pertama BPUPKI – perumusan dasar negara
+            </div>
+            <div class="timeline-item">
+                <span class="date">1 Juni 1945</span>
+                Ir. Soekarno menyampaikan pidato tentang Pancasila (Hari Lahir Pancasila)
+            </div>
+            <div class="timeline-item">
+                <span class="date">22 Juni 1945</span>
+                Piagam Jakarta dirumuskan oleh Panitia Sembilan
+            </div>
+            <div class="timeline-item">
+                <span class="date">10 – 17 Juli 1945</span>
+                Sidang kedua BPUPKI – pembahasan rancangan UUD
+            </div>
+            <div class="timeline-item">
+                <span class="date">7 Agustus 1945</span>
+                BPUPKI dibubarkan, dibentuk PPKI
+            </div>
+            <div class="timeline-item">
+                <span class="date">17 Agustus 1945</span>
+                Proklamasi Kemerdekaan Indonesia
+            </div>
+            <div class="timeline-item">
+                <span class="date">18 Agustus 1945</span>
+                Pengesahan UUD 1945 dan Pancasila sebagai dasar negara
+            </div>
+        </div>
+
+    </article>
+
+    <!-- Navigation Footer -->
+    <div class="nav-footer">
+        <a href="index.html#bab" class="prev">⬅ Kembali ke Daftar Bab</a>
+        <a href="uji-formatif-1.html">📝 Uji Formatif Bab 1</a>
+        <a href="2.html">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Pendidikan Pancasila dan Kewarganegaraan</h4>
+                <p style="font-size: 0.9rem;">Buku pegangan untuk siswa MTsN 6 Agam dalam mempelajari nilai-nilai Pancasila dan kewarganegaraan.</p>
+            </div>
+            <div>
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="mailto:yulizarspd05@gmail.com">yulizarspd05@gmail.com</a>
+                <a href="#">MTsN 6 Agam</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 YULIZAR, S.Pd - MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

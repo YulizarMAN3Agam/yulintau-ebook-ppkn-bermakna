@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2 - Norma dan UUD NRI Tahun 1945 | Pendidikan Pancasila dan Kewarganegaraan</title>
+    <style>
+        :root {
+            --primary-color: #C8102E;
+            --secondary-color: #FFD700;
+            --dark-color: #222222;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+        nav h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--light-color);
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Bab */
+        .bab-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .bab-hero .label {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .bab-hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .bab-hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: auto;
+            opacity: 0.95;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 2rem;
+            background: var(--light-color);
+        }
+        .action-buttons a {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-home {
+            background: var(--dark-color);
+            color: white;
+        }
+        .btn-home:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+        .btn-quiz {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4);
+        }
+        .btn-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Content */
+        .content {
+            max-width: 900px;
+            margin: auto;
+            padding: 3rem 2rem;
+        }
+        .content h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 1.6rem;
+        }
+        .content h3 {
+            color: var(--dark-color);
+            margin: 1.8rem 0 0.8rem;
+            font-size: 1.3rem;
+        }
+        .content h4 {
+            color: var(--primary-color);
+            margin: 1.2rem 0 0.5rem;
+            font-size: 1.1rem;
+        }
+        .content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .content ul, .content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+        .highlight-box strong {
+            color: var(--primary-color);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+        .info-box strong {
+            color: #0d47a1;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        .quote-box .author {
+            display: block;
+            text-align: right;
+            font-weight: bold;
+            font-style: normal;
+            margin-top: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Norma Cards */
+        .norma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .norma-card {
+            background: white;
+            border: 2px solid var(--light-color);
+            border-top: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .norma-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .norma-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .norma-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .norma-card .sanksi {
+            background: #ffebee;
+            padding: 0.5rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        /* Table */
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .content table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+        .content table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+        .content table tr:nth-child(even) {
+            background: var(--light-color);
+        }
+
+        /* Exam Tips */
+        .exam-tips {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px dashed var(--primary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+        .exam-tips h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .exam-tips ul {
+            margin-left: 1.5rem;
+        }
+
+        /* Navigation Footer */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--light-color);
+            border-top: 3px solid var(--primary-color);
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .nav-footer a {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-footer a:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        .nav-footer a.prev {
+            background: #666;
+        }
+
+        /* Main Footer */
+        footer {
+            background: var(--dark-color);
+            color: #ccc;
+            padding: 2rem;
+            text-align: center;
+        }
+        footer h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        footer .footer-content {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        footer h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+        footer .copyright {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bab-hero h1 {
+                font-size: 1.6rem;
+            }
+            .content h2 {
+                font-size: 1.3rem;
+            }
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul li a {
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <h2>PPKn MTsN 6 Agam</h2>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a> &raquo; <a href="index.html#bab">Daftar Bab</a> &raquo; <strong>Bab 2 - Norma dan UUD NRI Tahun 1945</strong>
+    </div>
+
+    <!-- Hero Bab -->
+    <header class="bab-hero">
+        <span class="label">BAB 2</span>
+        <h1>Norma dan UUD NRI Tahun 1945</h1>
+        <p>Memahami berbagai jenis norma yang berlaku dalam kehidupan bermasyarakat serta kedudukan, fungsi, dan sistematika Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 sebagai hukum dasar tertulis.</p>
+    </header>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <a href="index.html" class="btn-home">🏠 Beranda</a>
+        <a href="uji-formatif-2.html" class="btn-quiz">📝 Uji Formatif Bab 2</a>
+    </div>
+
+    <!-- Content -->
+    <article class="content">
+
+        <h2>A. Pendahuluan</h2>
+        <p>Manusia sebagai makhluk sosial tidak dapat hidup sendiri tanpa bantuan orang lain. Dalam kehidupan bermasyarakat, setiap individu harus mematuhi aturan-aturan yang berlaku agar tercipta ketertiban, keadilan, dan kedamaian. Aturan-aturan inilah yang disebut <strong>norma</strong>.</p>
+        <p>Di tingkat negara, norma tertinggi yang menjadi hukum dasar tertulis adalah <strong>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (UUD NRI 1945)</strong>. Pemahaman tentang norma dan UUD NRI 1945 sangat penting bagi setiap warga negara, termasuk siswa MTs, agar dapat menjadi warga negara yang baik dan taat hukum.</p>
+
+        <div class="highlight-box">
+            <strong>🎯 Tujuan Pembelajaran:</strong>
+            <ul style="margin-top: 0.5rem;">
+                <li>Memahami pengertian dan macam-macam norma</li>
+                <li>Mengidentifikasi sanksi atas pelanggaran norma</li>
+                <li>Menjelaskan kedudukan UUD NRI 1945 sebagai hukum dasar</li>
+                <li>Memahami sistematika UUD NRI 1945 sebelum dan sesudah amandemen</li>
+                <li>Menghayati nilai-nilai luhur dalam UUD NRI 1945</li>
+            </ul>
+        </div>
+
+        <h2>B. Pengertian Norma</h2>
+        <p><strong>Norma</strong> adalah aturan, pedoman, atau ketentuan yang mengatur perilaku manusia dalam kehidupan bermasyarakat. Norma berfungsi sebagai petunjuk tentang apa yang boleh dan tidak boleh dilakukan, serta memberikan sanksi bagi pelanggarnya.</p>
+
+        <div class="quote-box">
+            <p>Norma adalah aturan hidup yang berkembang dalam kehidupan masyarakat dan menjadi pedoman bagi perilaku manusia untuk mencapai ketertiban dan keadilan.</p>
+            <span class="author">— Definisi Umum Norma</span>
+        </div>
+
+        <h2>C. Macam-Macam Norma</h2>
+        <p>Dalam kehidupan bermasyarakat, terdapat empat macam norma utama yang berlaku:</p>
+
+        <div class="norma-grid">
+            <div class="norma-card">
+                <div class="icon">🕌</div>
+                <h4>1. Norma Agama</h4>
+                <p>Aturan hidup yang bersumber dari wahyu Tuhan Yang Maha Esa melalui kitab suci dan ajaran agama.</p>
+                <p><strong>Sumber:</strong> Tuhan YME (Kitab Suci)</p>
+                <p><strong>Tujuan:</strong> Mencapai kebahagiaan dunia dan akhirat</p>
+                <div class="sanksi">
+                    <strong>Sanksi:</strong> Dosa (siksaan dari Tuhan di akhirat)
+                </div>
+            </div>
+
+            <div class="norma-card">
+                <div class="icon">💝</div>
+                <h4>2. Norma Kesusilaan</h4>
+                <p>Aturan hidup yang bersumber dari hati nurani manusia tentang baik dan buruk.</p>
+                <p><strong>Sumber:</strong> Hati nurani manusia</p>
+                <p><strong>Tujuan:</strong> Memiliki akhlak mulia</p>
+                <div class="sanksi">
+                    <strong>Sanksi:</strong> Rasa malu, penyesalan, dan gelisah hati
+                </div>
+            </div>
+
+            <div class="norma-card">
+                <div class="icon">🤝</div>
+                <h4>3. Norma Kesopanan</h4>
+                <p>Aturan hidup yang bersumber dari pergaulan masyarakat tentang pantas dan tidak pantas.</p>
+                <p><strong>Sumber:</strong> Kebiasaan/adat istiadat masyarakat</p>
+                <p><strong>Tujuan:</strong> Menjaga tata krama pergaulan</p>
+                <div class="sanksi">
+                    <strong>Sanksi:</strong> Dicemooh, dikucilkan, atau dipandang buruk oleh masyarakat
+                </div>
+            </div>
+
+            <div class="norma-card">
+                <div class="icon">⚖️</div>
+                <h4>4. Norma Hukum</h4>
+                <p>Aturan hidup yang dibuat oleh lembaga berwenang (negara) dan bersifat memaksa.</p>
+                <p><strong>Sumber:</strong> Undang-undang dan peraturan negara</p>
+                <p><strong>Tujuan:</strong> Menciptakan ketertiban dan keadilan</p>
+                <div class="sanksi">
+                    <strong>Sanksi:</strong> Tegas dan memaksa (denda, penjara, bahkan hukuman mati)
+                </div>
+            </div>
+        </div>
+
+        <h2>D. Perbandingan Keempat Norma</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspek</th>
+                    <th>Norma Agama</th>
+                    <th>Norma Kesusilaan</th>
+                    <th>Norma Kesopanan</th>
+                    <th>Norma Hukum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Sumber</strong></td>
+                    <td>Tuhan YME</td>
+                    <td>Hati nurani</td>
+                    <td>Masyarakat</td>
+                    <td>Negara</td>
+                </tr>
+                <tr>
+                    <td><strong>Sifat</strong></td>
+                    <td>Mengikat umat</td>
+                    <td>Subjektif</td>
+                    <td>Lokal/relatif</td>
+                    <td>Memaksa</td>
+                </tr>
+                <tr>
+                    <td><strong>Sanksi</strong></td>
+                    <td>Dosa</td>
+                    <td>Penyesalan</td>
+                    <td>Dicemooh</td>
+                    <td>Penjara/denda</td>
+                </tr>
+                <tr>
+                    <td><strong>Cakupan</strong></td>
+                    <td>Universal</td>
+                    <td>Individu</td>
+                    <td>Komunitas</td>
+                    <td>Seluruh warga negara</td>
+                </tr>
+                <tr>
+                    <td><strong>Tujuan</strong></td>
+                    <td>Keselamatan</td>
+                    <td>Akhlak mulia</td>
+                    <td>Keserasian</td>
+                    <td>Ketertiban</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>E. Hubungan Antar Norma</h2>
+        <p>Keempat norma tersebut saling melengkapi dan tidak dapat dipisahkan dalam kehidupan bermasyarakat:</p>
+        <ul>
+            <li><strong>Norma agama</strong> menjadi landasan moral dan spiritual</li>
+            <li><strong>Norma kesusilaan</strong> membentuk karakter dan akhlak individu</li>
+            <li><strong>Norma kesopanan</strong> mengatur interaksi sosial</li>
+            <li><strong>Norma hukum</strong> menjamin ketertiban dan keadilan secara formal</li>
+        </ul>
+
+        <div class="info-box">
+            <strong>📌 Penting:</strong> Dalam konteks Pendidikan Pancasila, keempat norma ini harus dipahami secara utuh. Norma agama dan kesusilaan menjadi fondasi, norma kesopanan menjadi pedoman pergaulan, dan norma hukum menjadi jaminan ketertiban negara.
+        </div>
+
+        <h2>F. Pengertian UUD NRI Tahun 1945</h2>
+        <p><strong>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945</strong> adalah hukum dasar tertulis negara Indonesia yang menjadi pedoman tertinggi dalam penyelenggaraan negara. UUD NRI 1945 disahkan oleh PPKI pada tanggal <strong>18 Agustus 1945</strong>, satu hari setelah Proklamasi Kemerdekaan.</p>
+
+        <div class="highlight-box">
+            <strong>📜 Kedudukan UUD NRI 1945:</strong>
+            <ul style="margin-top: 0.5rem;">
+                <li>Sebagai <strong>hukum dasar tertulis</strong> tertinggi di Indonesia</li>
+                <li>Sebagai <strong>hukum tertinggi</strong> dalam tata urutan perundang-undangan</li>
+                <li>Sebagai <strong>pedoman</strong> penyelenggaraan negara</li>
+                <li>Sebagai <strong>alat kontrol</strong> norma hukum di bawahnya</li>
+            </ul>
+        </div>
+
+        <h2>G. Sejarah Singkat UUD NRI 1945</h2>
+        <p>UUD NRI 1945 memiliki sejarah panjang yang berkaitan erat dengan perjuangan kemerdekaan Indonesia:</p>
+        <ol>
+            <li><strong>29 Mei – 1 Juni 1945:</strong> Sidang BPUPKI merumuskan dasar negara</li>
+            <li><strong>22 Juni 1945:</strong> Piagam Jakarta memuat rancangan Pembukaan UUD</li>
+            <li><strong>10 – 17 Juli 1945:</strong> Sidang BPUPKI kedua membahas rancangan UUD</li>
+            <li><strong>18 Agustus 1945:</strong> PPKI mengesahkan UUD 1945</li>
+            <li><strong>1945 – 1999:</strong> UUD 1945 berlaku tanpa perubahan</li>
+            <li><strong>1999 – 2002:</strong> UUD 1945 mengalami empat kali amandemen</li>
+            <li><strong>2002 – sekarang:</strong> UUD NRI 1945 (hasil amandemen) berlaku</li>
+        </ol>
+
+        <h2>H. Sistematika UUD NRI 1945 Sebelum Amandemen</h2>
+        <p>Sebelum amandemen (1945-1999), UUD 1945 terdiri atas:</p>
+        <ol>
+            <li><strong>Pembukaan</strong> – terdiri atas 4 alinea</li>
+            <li><strong>Batang Tubuh</strong> – terdiri atas 16 Bab, 37 Pasal, 4 Pasal Aturan Peralihan, dan 2 Ayat Aturan Tambahan</li>
+            <li><strong>Penjelasan</strong> – penjelasan umum dan penjelasan pasal demi pasal</li>
+        </ol>
+
+        <h2>I. Sistematika UUD NRI 1945 Setelah Amandemen</h2>
+        <p>Setelah empat kali amandemen (1999-2002), sistematika UUD NRI 1945 berubah menjadi:</p>
+        <ol>
+            <li><strong>Pembukaan</strong> – 4 alinea (tidak diubah)</li>
+            <li><strong>Pasal-Pasal</strong> – terdiri atas 21 Bab, 73 Pasal, 170 Ayat, 3 Pasal Aturan Peralihan, dan 2 Pasal Aturan Tambahan</li>
+        </ol>
+
+        <div class="info-box">
+            <strong>⚠️ Catatan:</strong> Setelah amandemen, bagian "Penjelasan" dihapus dan materi penjelasan yang bersifat normatif dimasukkan ke dalam pasal-pasal.
+        </div>
+
+        <h2>J. Isi Pokok UUD NRI 1945</h2>
+        <p>UUD NRI 1945 memuat ketentuan-ketentuan pokok tentang:</p>
+        <ul>
+            <li><strong>Wilayah Negara:</strong> Pasal 25A – batas-batas wilayah NKRI</li>
+            <li><strong>Kedaulatan Rakyat:</strong> Pasal 1 – kedaulatan di tangan rakyat</li>
+            <li><strong>Hak Asasi Manusia:</strong> Pasal 28A-28J – HAM secara lengkap</li>
+            <li><strong>Lembaga Negara:</strong> MPR, DPR, DPD, Presiden, BPK, MA, MK, KY</li>
+            <li><strong>Pemerintahan Daerah:</strong> Pasal 18 – otonomi daerah</li>
+            <li><strong>Perekonomian Nasional:</strong> Pasal 33 – sistem ekonomi</li>
+            <li><strong>Pendidikan dan Kebudayaan:</strong> Pasal 31-32</li>
+            <li><strong>Pertahanan dan Keamanan:</strong> Pasal 30</li>
+        </ul>
+
+        <h2>K. Amandemen UUD NRI 1945</h2>
+        <p>UUD NRI 1945 telah mengalami empat kali amandemen:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Amandemen</th>
+                    <th>Tanggal</th>
+                    <th>Fokus Perubahan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pertama</td>
+                    <td>19 Oktober 1999</td>
+                    <td>Pembatasan kekuasaan Presiden</td>
+                </tr>
+                <tr>
+                    <td>Kedua</td>
+                    <td>18 Agustus 2000</td>
+                    <td>HAM, Pemerintahan Daerah, DPR</td>
+                </tr>
+                <tr>
+                    <td>Ketiga</td>
+                    <td>10 November 2001</td>
+                    <td>Bentuk kedaulatan, Pemilu, MK, KY</td>
+                </tr>
+                <tr>
+                    <td>Keempat</td>
+                    <td>10 Agustus 2002</td>
+                    <td>MPR, DPR, DPD, BPK, Pendidikan</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>L. Pasal-Pasal Penting dalam UUD NRI 1945</h2>
+        <p>Beberapa pasal penting yang wajib dipahami:</p>
+        <ul>
+            <li><strong>Pasal 1 ayat (1):</strong> "Negara Indonesia ialah negara kesatuan yang berbentuk republik"</li>
+            <li><strong>Pasal 1 ayat (2):</strong> "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD"</li>
+            <li><strong>Pasal 1 ayat (3):</strong> "Negara Indonesia adalah negara hukum"</li>
+            <li><strong>Pasal 27 ayat (1):</strong> Segala warga negara bersamaan kedudukannya di dalam hukum</li>
+            <li><strong>Pasal 28A-28J:</strong> Hak Asasi Manusia</li>
+            <li><strong>Pasal 29:</strong> Negara berdasar atas Ketuhanan Yang Maha Esa</li>
+            <li><strong>Pasal 31:</strong> Hak mendapat pendidikan</li>
+            <li><strong>Pasal 33:</strong> Perekonomian nasional berasas kekeluargaan</li>
+            <li><strong>Pasal 34:</strong> Fakir miskin dan anak terlantar dipelihara oleh negara</li>
+        </ul>
+
+        <h2>M. Hierarki Perundang-undangan di Indonesia</h2>
+        <p>Berdasarkan UU No. 12 Tahun 2011, tata urutan perundang-undangan di Indonesia adalah:</p>
+        <ol>
+            <li>UUD NRI Tahun 1945</li>
+            <li>Ketetapan MPR (TAP MPR)</li>
+            <li>Undang-Undang (UU) / Peraturan Pemerintah Pengganti UU (Perppu)</li>
+            <li>Peraturan Pemerintah (PP)</li>
+            <li>Peraturan Presiden (Perpres)</li>
+            <li>Peraturan Daerah Provinsi (Perda Provinsi)</li>
+            <li>Peraturan Daerah Kabupaten/Kota (Perda Kab/Kota)</li>
+        </ol>
+
+        <div class="highlight-box">
+            <strong>📌 Prinsip:</strong> Peraturan yang lebih rendah tidak boleh bertentangan dengan peraturan yang lebih tinggi. Jika terjadi pertentangan, peraturan yang lebih rendah batal demi hukum.
+        </div>
+
+        <h2>N. Relevansi untuk Siswa MTs</h2>
+        <p>Pemahaman tentang norma dan UUD NRI 1945 memiliki relevansi penting bagi siswa MTs:</p>
+        <ul>
+            <li><strong>Norma agama</strong> sejalan dengan nilai-nilai Islam yang diajarkan di madrasah</li>
+            <li><strong>Norma hukum</strong> mengajarkan kepatuhan terhadap aturan negara sebagai bagian dari iman</li>
+            <li><strong>UUD NRI 1945</strong> menjamin kebebasan beragama (Pasal 29) yang menjadi hak setiap muslim</li>
+            <li><strong>Pendidikan</strong> dijamin oleh negara (Pasal 31) sebagai hak setiap warga negara</li>
+            <li>Menjadi warga negara yang baik merupakan bagian dari <em>hubbul wathan minal iman</em> (cinta tanah air sebagian dari iman)</li>
+        </ul>
+
+        <div class="exam-tips">
+            <h3>📝 Poin Penting untuk Ujian:</h3>
+            <ul>
+                <li>Hafalkan empat macam norma: agama, kesusilaan, kesopanan, hukum</li>
+                <li>Pahami sumber dan sanksi masing-masing norma</li>
+                <li>Ingat tanggal pengesahan UUD 1945: 18 Agustus 1945</li>
+                <li>Pahami perbedaan sistematika UUD sebelum dan sesudah amandemen</li>
+                <li>Hafalkan empat kali amandemen UUD (1999, 2000, 2001, 2002)</li>
+                <li>Kuasai hierarki perundang-undangan di Indonesia</li>
+                <li>Pahami pasal-pasal penting: 1, 27, 28A-28J, 29, 31, 33, 34</li>
+                <li>Siapkan contoh penerapan norma dalam kehidupan sehari-hari</li>
+            </ul>
+        </div>
+
+        <h2>O. Garis Waktu UUD NRI 1945</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="date">18 Agustus 1945</span>
+                Pengesahan UUD 1945 oleh PPKI
+            </div>
+            <div class="timeline-item">
+                <span class="date">27 Desember 1949</span>
+                Berlaku Konstitusi RIS (Republik Indonesia Serikat)
+            </div>
+            <div class="timeline-item">
+                <span class="date">17 Agustus 1950</span>
+                Berlaku UUDS 1950 (Undang-Undang Dasar Sementara)
+            </div>
+            <div class="timeline-item">
+                <span class="date">5 Juli 1959</span>
+                Dekrit Presiden – kembali ke UUD 1945
+            </div>
+            <div class="timeline-item">
+                <span class="date">19 Oktober 1999</span>
+                Amandemen Pertama UUD 1945
+            </div>
+            <div class="timeline-item">
+                <span class="date">18 Agustus 2000</span>
+                Amandemen Kedua UUD 1945
+            </div>
+            <div class="timeline-item">
+                <span class="date">10 November 2001</span>
+                Amandemen Ketiga UUD 1945
+            </div>
+            <div class="timeline-item">
+                <span class="date">10 Agustus 2002</span>
+                Amandemen Keempat UUD 1945 (terakhir)
+            </div>
+        </div>
+
+    </article>
+
+    <!-- Navigation Footer -->
+    <div class="nav-footer">
+        <a href="1.html" class="prev">⬅ Bab Sebelumnya</a>
+        <a href="uji-formatif-2.html">📝 Uji Formatif Bab 2</a>
+        <a href="3.html">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Pendidikan Pancasila dan Kewarganegaraan</h4>
+                <p style="font-size: 0.9rem;">Buku pegangan untuk siswa MTsN 6 Agam dalam mempelajari nilai-nilai Pancasila dan kewarganegaraan.</p>
+            </div>
+            <div>
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="mailto:yulizarspd05@gmail.com">yulizarspd05@gmail.com</a>
+                <a href="#">MTsN 6 Agam</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 YULIZAR, S.Pd - MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

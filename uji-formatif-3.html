@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 3 - Kesatuan Indonesia dan Karakteristik Daerah | Pendidikan Pancasila dan Kewarganegaraan</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #C8102E;
+            --secondary-color: #FFD700;
+            --dark-color: #222222;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f0f2f5;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+        nav h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--light-color);
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero */
+        .quiz-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .quiz-hero .label {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .quiz-hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: auto;
+            opacity: 0.95;
+        }
+
+        /* Quiz Info Bar */
+        .quiz-info {
+            background: var(--dark-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+        }
+        .quiz-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .quiz-info strong {
+            color: var(--secondary-color);
+        }
+
+        /* Container */
+        .quiz-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .card-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .required::after {
+            content: ' *';
+            color: var(--danger-color);
+        }
+
+        /* Question */
+        .question {
+            background: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .question-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .question-score {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .question-text {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .options {
+            list-style: none;
+        }
+        .options li {
+            margin-bottom: 0.5rem;
+        }
+        .options label {
+            display: block;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .options label:hover {
+            border-color: var(--primary-color);
+            background: #fff5f5;
+        }
+        .options input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+        .options input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .options label.correct {
+            background: #d4edda;
+            border-color: var(--success-color);
+            color: #155724;
+        }
+        .options label.incorrect {
+            background: #f8d7da;
+            border-color: var(--danger-color);
+            color: #721c24;
+        }
+
+        /* Essay */
+        .essay-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+            color: #856404;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid var(--success-color);
+            color: #155724;
+        }
+
+        /* Results */
+        .results-section {
+            display: none;
+        }
+        .results-section.show {
+            display: block;
+        }
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .score-box {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(200, 16, 46, 0.3);
+        }
+        .score-box h3 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        .score-box .score-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        .score-box .score-max {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .final-grade {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #FFA500 100%);
+            color: var(--dark-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .final-grade h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .final-grade .grade-value {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+        .final-grade .grade-label {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 0.3rem;
+        }
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #8B0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(200, 16, 46, 0.4);
+        }
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .btn-warning {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+        }
+        .btn-warning:hover {
+            background: #FFC107;
+            transform: translateY(-2px);
+        }
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-info:hover {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Navigation Footer */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--light-color);
+            border-top: 3px solid var(--primary-color);
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .nav-footer a {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-footer a:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        .nav-footer a.prev {
+            background: #666;
+        }
+
+        /* Main Footer */
+        footer {
+            background: var(--dark-color);
+            color: #ccc;
+            padding: 2rem;
+            text-align: center;
+        }
+        footer .footer-content {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        footer h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+        footer .copyright {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Review Answer */
+        .review-item {
+            background: var(--light-color);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #ccc;
+        }
+        .review-item.correct {
+            border-left-color: var(--success-color);
+            background: #f0fff4;
+        }
+        .review-item.incorrect {
+            border-left-color: var(--danger-color);
+            background: #fff5f5;
+        }
+        .review-item strong {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .quiz-hero h1 {
+                font-size: 1.6rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul li a {
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <h2>PPKn MTsN 6 Agam</h2>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a> &raquo; 
+        <a href="index.html#bab">Daftar Bab</a> &raquo; 
+        <a href="3.html">Materi Bab 3</a> &raquo; 
+        <strong>📋 Uji Formatif Bab 3</strong>
+    </div>
+
+    <!-- Hero -->
+    <header class="quiz-hero">
+        <span class="label">📋 UJI FORMATIF BAB 3</span>
+        <h1>Kesatuan Indonesia dan Karakteristik Daerah</h1>
+        <p>Uji pemahaman Anda tentang Wawasan Nusantara, dasar hukum wilayah Indonesia, karakteristik daerah, serta peran daerah dalam membangun kesatuan nasional.</p>
+    </header>
+
+    <!-- Info Bar -->
+    <div class="quiz-info">
+        <span>📝 <strong>Bagian A:</strong> Pilihan Ganda (10 soal, skor 10/soal)</span>
+        <span>✍️ <strong>Bagian B:</strong> Essay (5 soal, skor 20/soal)</span>
+        <span>⏱️ <strong>Waktu:</strong> Tidak terbatas</span>
+        <span>🏆 <strong>Total Skor:</strong> 200 poin</span>
+    </div>
+
+    <div class="quiz-container">
+
+        <!-- Data Siswa -->
+        <div class="card">
+            <div class="card-header">📋 Data Siswa</div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="required">Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">NIS</label>
+                        <input type="text" id="nis" placeholder="Nomor Induk Siswa">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal">
+                    </div>
+                    <div class="form-group">
+                        <label class="required">Kelas</label>
+                        <select id="kelas">
+                            <option value="">Pilih Kelas</option>
+                            <option value="VII-A">VII-A</option>
+                            <option value="VII-B">VII-B</option>
+                            <option value="VII-C">VII-C</option>
+                            <option value="VIII-A">VIII-A</option>
+                            <option value="VIII-B">VIII-B</option>
+                            <option value="VIII-C">VIII-C</option>
+                            <option value="IX-A">IX-A</option>
+                            <option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian A: Pilihan Ganda -->
+        <div class="card">
+            <div class="card-header">📋 Bagian A – Pilihan Ganda</div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    ⚠️ Lengkapi semua 10 soal pilihan ganda! Setiap soal bernilai <strong>10 poin</strong>.
+                </div>
+
+                <!-- Soal 1 -->
+                <div class="question" data-soal="1" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 1</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Deklarasi yang menyatakan bahwa perairan di antara pulau-pulau Indonesia merupakan bagian dari wilayah Indonesia disebut...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal1" value="a"><span>a) Deklarasi Bangkok</span></label></li>
+                        <li><label><input type="radio" name="soal1" value="b"><span>b) Deklarasi Manila</span></label></li>
+                        <li><label><input type="radio" name="soal1" value="c"><span>c) Deklarasi Djuanda</span></label></li>
+                        <li><label><input type="radio" name="soal1" value="d"><span>d) Deklarasi Jakarta</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="question" data-soal="2" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 2</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Cara pandang bangsa Indonesia tentang diri dan lingkungannya berdasarkan Pancasila dan UUD 1945 disebut...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal2" value="a"><span>a) Wawasan Nusantara</span></label></li>
+                        <li><label><input type="radio" name="soal2" value="b"><span>b) Ketahanan Nasional</span></label></li>
+                        <li><label><input type="radio" name="soal2" value="c"><span>c) Geopolitik</span></label></li>
+                        <li><label><input type="radio" name="soal2" value="d"><span>d) Geostrategi</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="question" data-soal="3" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number">Soal 3</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Jumlah pulau di Indonesia menurut data pemerintah adalah sekitar...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal3" value="a"><span>a) 13.000 pulau</span></label></li>
+                        <li><label><input type="radio" name="soal3" value="b"><span>b) 17.508 pulau</span></label></li>
+                        <li><label><input type="radio" name="soal3" value="c"><span>c) 20.000 pulau</span></label></li>
+                        <li><label><input type="radio" name="soal3" value="d"><span>d) 25.000 pulau</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="question" data-soal="4" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number">Soal 4</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Konvensi PBB yang mengakui konsep Negara Kepulauan Indonesia adalah...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal4" value="a"><span>a) Konvensi Jenewa 1958</span></label></li>
+                        <li><label><input type="radio" name="soal4" value="b"><span>b) Konvensi Wina 1969</span></label></li>
+                        <li><label><input type="radio" name="soal4" value="c"><span>c) Konvensi Paris 1992</span></label></li>
+                        <li><label><input type="radio" name="soal4" value="d"><span>d) UNCLOS 1982</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="question" data-soal="5" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 5</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Deklarasi Djuanda diumumkan pada tanggal...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal5" value="a"><span>a) 13 Desember 1957</span></label></li>
+                        <li><label><input type="radio" name="soal5" value="b"><span>b) 17 Agustus 1945</span></label></li>
+                        <li><label><input type="radio" name="soal5" value="c"><span>c) 28 Oktober 1928</span></label></li>
+                        <li><label><input type="radio" name="soal5" value="d"><span>d) 1 Juni 1945</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 6 -->
+                <div class="question" data-soal="6" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 6</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Dalam UNCLOS 1982, Indonesia diakui sebagai...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal6" value="a"><span>a) Continental State</span></label></li>
+                        <li><label><input type="radio" name="soal6" value="b"><span>b) Maritime State</span></label></li>
+                        <li><label><input type="radio" name="soal6" value="c"><span>c) Archipelagic State</span></label></li>
+                        <li><label><input type="radio" name="soal6" value="d"><span>d) Island State</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 7 -->
+                <div class="question" data-soal="7" data-jawaban="b">
+                    <div class="question-header">
+                        <span class="question-number">Soal 7</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Karakteristik daerah yang berkaitan dengan letak, bentuk muka bumi, iklim, dan sumber daya alam disebut karakteristik...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal7" value="a"><span>a) Demografis</span></label></li>
+                        <li><label><input type="radio" name="soal7" value="b"><span>b) Geografis</span></label></li>
+                        <li><label><input type="radio" name="soal7" value="c"><span>c) Ekonomi</span></label></li>
+                        <li><label><input type="radio" name="soal7" value="d"><span>d) Budaya</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 8 -->
+                <div class="question" data-soal="8" data-jawaban="d">
+                    <div class="question-header">
+                        <span class="question-number">Soal 8</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Semboyan "Bhinneka Tunggal Ika" yang berarti "berbeda-beda tetapi tetap satu" diambil dari kitab...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal8" value="a"><span>a) Negarakertagama</span></label></li>
+                        <li><label><input type="radio" name="soal8" value="b"><span>b) Arjunawiwaha</span></label></li>
+                        <li><label><input type="radio" name="soal8" value="c"><span>c) Bharatayudha</span></label></li>
+                        <li><label><input type="radio" name="soal8" value="d"><span>d) Sutasoma</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 9 -->
+                <div class="question" data-soal="9" data-jawaban="a">
+                    <div class="question-header">
+                        <span class="question-number">Soal 9</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Kewenangan daerah untuk mengatur dan mengurus rumah tangganya sendiri sesuai dengan peraturan perundang-undangan disebut...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal9" value="a"><span>a) Otonomi Daerah</span></label></li>
+                        <li><label><input type="radio" name="soal9" value="b"><span>b) Desentralisasi</span></label></li>
+                        <li><label><input type="radio" name="soal9" value="c"><span>c) Dekonsentrasi</span></label></li>
+                        <li><label><input type="radio" name="soal9" value="d"><span>d) Sentralisasi</span></label></li>
+                    </ul>
+                </div>
+
+                <!-- Soal 10 -->
+                <div class="question" data-soal="10" data-jawaban="c">
+                    <div class="question-header">
+                        <span class="question-number">Soal 10</span>
+                        <span class="question-score">10 poin</span>
+                    </div>
+                    <p class="question-text">Nilai Pancasila yang paling relevan dalam menjaga kesatuan Indonesia di tengah keberagaman adalah sila ke...</p>
+                    <ul class="options">
+                        <li><label><input type="radio" name="soal10" value="a"><span>a) Pertama</span></label></li>
+                        <li><label><input type="radio" name="soal10" value="b"><span>b) Kedua</span></label></li>
+                        <li><label><input type="radio" name="soal10" value="c"><span>c) Ketiga</span></label></li>
+                        <li><label><input type="radio" name="soal10" value="d"><span>d) Keempat</span></label></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian B: Essay -->
+        <div class="card">
+            <div class="card-header">✍️ Bagian B – Essay</div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    ⚠️ Jawablah pertanyaan berikut dengan jelas dan lengkap! Setiap soal essay bernilai <strong>20 poin</strong>.
+                </div>
+
+                <!-- Essay 1 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Soal Essay 1</span>
+                        <span class="question-score">20 poin</span>
+                    </div>
+                    <p class="question-text">Jelaskan pengertian Wawasan Nusantara dan sebutkan lima unsur dasar Wawasan Nusantara!</p>
+                    <textarea class="essay-textarea" id="essay1" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                </div>
+
+                <!-- Essay 2 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Soal Essay 2</span>
+                        <span class="question-score">20 poin</span>
+                    </div>
+                    <p class="question-text">Uraikan latar belakang dikeluarkannya Deklarasi Djuanda pada tanggal 13 Desember 1957 dan jelaskan pentingnya deklarasi tersebut bagi wilayah Indonesia!</p>
+                    <textarea class="essay-textarea" id="essay2" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                </div>
+
+                <!-- Essay 3 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Soal Essay 3</span>
+                        <span class="question-score">20 poin</span>
+                    </div>
+                    <p class="question-text">Sebutkan dan jelaskan empat karakteristik daerah di Indonesia (geografis, demografis, ekonomi, dan budaya) beserta contohnya!</p>
+                    <textarea class="essay-textarea" id="essay3" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                </div>
+
+                <!-- Essay 4 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Soal Essay 4</span>
+                        <span class="question-score">20 poin</span>
+                    </div>
+                    <p class="question-text">Jelaskan peran daerah dalam membangun kesatuan nasional dan bagaimana otonomi daerah mendukung pembangunan nasional!</p>
+                    <textarea class="essay-textarea" id="essay4" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                </div>
+
+                <!-- Essay 5 -->
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Soal Essay 5</span>
+                        <span class="question-score">20 poin</span>
+                    </div>
+                    <p class="question-text">Apa saja tantangan kesatuan Indonesia di era globalisasi dan bagaimana cara mengatasinya? Kaitkan dengan nilai-nilai Pancasila dan Islam!</p>
+                    <textarea class="essay-textarea" id="essay5" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="card">
+            <div class="card-body" style="text-align: center;">
+                <button class="btn btn-primary btn-block" id="btnSubmit" onclick="hitungSkor()">
+                    ✉️ KIRIM JAWABAN & LIHAT HASIL
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="card">
+                <div class="card-header">📊 Hasil Uji Formatif</div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        ✅ Terima kasih telah menyelesaikan uji formatif ini!
+                    </div>
+
+                    <div class="score-grid">
+                        <div class="score-box">
+                            <h3>Skor Pilihan Ganda</h3>
+                            <div class="score-value" id="skorPG">0</div>
+                            <div class="score-max">/ 100</div>
+                        </div>
+                        <div class="score-box">
+                            <h3>Skor Essay</h3>
+                            <div class="score-value" id="skorEssay">0</div>
+                            <div class="score-max">/ 100</div>
+                        </div>
+                        <div class="score-box">
+                            <h3>Skor Total</h3>
+                            <div class="score-value" id="skorTotal">0</div>
+                            <div class="score-max">/ 200</div>
+                        </div>
+                    </div>
+
+                    <div class="final-grade">
+                        <h2>Nilai Akhir</h2>
+                        <div class="grade-value" id="nilaiAkhir">0</div>
+                        <div class="grade-label" id="gradeLabel">-</div>
+                    </div>
+
+                    <div id="reviewSection"></div>
+
+                    <div class="button-group">
+                        <button class="btn btn-success" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+                        <button class="btn btn-warning" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+                        <button class="btn btn-info" onclick="kirimEmail()">✉️ Kirim Email Guru</button>
+                        <button class="btn btn-secondary" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="nav-footer">
+        <a href="3.html" class="prev">⬅ Kembali ke Materi Bab 3</a>
+        <a href="index.html">🏠 Beranda</a>
+        <a href="4.html">Lanjut ke Materi Bab 4 →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Pendidikan Pancasila dan Kewarganegaraan</h4>
+                <p style="font-size: 0.9rem;">Buku pegangan untuk siswa MTsN 6 Agam dalam mempelajari nilai-nilai Pancasila dan kewarganegaraan.</p>
+            </div>
+            <div>
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="mailto:yulizarspd05@gmail.com">yulizarspd05@gmail.com</a>
+                <a href="#">MTsN 6 Agam</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 YULIZAR, S.Pd - MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Kunci jawaban pilihan ganda
+        const kunciJawaban = {
+            soal1: 'c',
+            soal2: 'a',
+            soal3: 'b',
+            soal4: 'd',
+            soal5: 'a',
+            soal6: 'c',
+            soal7: 'b',
+            soal8: 'd',
+            soal9: 'a',
+            soal10: 'c'
+        };
+
+        // Set tanggal hari ini
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        // Fungsi hitung skor
+        function hitungSkor() {
+            // Validasi data siswa
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            const kelas = document.getElementById('kelas').value;
+
+            if (!nama || !nis || !kelas) {
+                alert('⚠️ Mohon lengkapi data siswa (Nama, NIS, dan Kelas) terlebih dahulu!');
+                return;
+            }
+
+            // Hitung skor pilihan ganda
+            let skorPG = 0;
+            let jawabanBenar = 0;
+            let reviewHTML = '<h3 style="margin: 1.5rem 0 1rem; color: var(--primary-color);">📝 Pembahasan Jawaban Pilihan Ganda:</h3>';
+
+            for (let i = 1; i <= 10; i++) {
+                const soal = document.querySelector(`[data-soal="${i}"]`);
+                const jawabanBenarKey = kunciJawaban[`soal${i}`];
+                const pilihan = document.querySelector(`input[name="soal${i}"]:checked`);
+
+                // Reset styling
+                soal.querySelectorAll('.options label').forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                });
+
+                // Tandai jawaban benar
+                const labelBenar = soal.querySelector(`input[value="${jawabanBenarKey}"]`).parentElement;
+                labelBenar.classList.add('correct');
+
+                if (pilihan) {
+                    if (pilihan.value === jawabanBenarKey) {
+                        skorPG += 10;
+                        jawabanBenar++;
+                        reviewHTML += `
+                            <div class="review-item correct">
+                                <strong>Soal ${i}:</strong> ✅ BENAR (Jawaban Anda: ${pilihan.value.toUpperCase()})
+                            </div>
+                        `;
+                    } else {
+                        const labelSalah = pilihan.parentElement;
+                        labelSalah.classList.add('incorrect');
+                        reviewHTML += `
+                            <div class="review-item incorrect">
+                                <strong>Soal ${i}:</strong> ❌ SALAH (Jawaban Anda: ${pilihan.value.toUpperCase()} | Jawaban Benar: ${jawabanBenarKey.toUpperCase()})
+                            </div>
+                        `;
+                    }
+                } else {
+                    reviewHTML += `
+                        <div class="review-item incorrect">
+                            <strong>Soal ${i}:</strong> ⚠️ TIDAK DIJAWAB (Jawaban Benar: ${jawabanBenarKey.toUpperCase()})
+                        </div>
+                    `;
+                }
+            }
+
+            // Hitung skor essay (berdasarkan panjang jawaban)
+            let skorEssay = 0;
+            for (let i = 1; i <= 5; i++) {
+                const essay = document.getElementById(`essay${i}`).value.trim();
+                const panjang = essay.length;
+                let poin = 0;
+
+                if (panjang === 0) poin = 0;
+                else if (panjang < 50) poin = 5;
+                else if (panjang < 100) poin = 10;
+                else if (panjang < 200) poin = 15;
+                else poin = 20;
+
+                skorEssay += poin;
+            }
+
+            const skorTotal = skorPG + skorEssay;
+            const nilaiAkhir = Math.round((skorTotal / 200) * 100);
+
+            let gradeLabel = '';
+            if (nilaiAkhir >= 85) gradeLabel = '🏆 Sangat Baik (A)';
+            else if (nilaiAkhir >= 75) gradeLabel = '🥇 Baik (B)';
+            else if (nilaiAkhir >= 65) gradeLabel = '🥈 Cukup (C)';
+            else if (nilaiAkhir >= 55) gradeLabel = '🥉 Kurang (D)';
+            else gradeLabel = '⚠️ Perlu Perbaikan (E)';
+
+            // Tampilkan hasil
+            document.getElementById('skorPG').textContent = skorPG;
+            document.getElementById('skorEssay').textContent = skorEssay;
+            document.getElementById('skorTotal').textContent = skorTotal;
+            document.getElementById('nilaiAkhir').textContent = nilaiAkhir;
+            document.getElementById('gradeLabel').textContent = gradeLabel;
+            document.getElementById('reviewSection').innerHTML = reviewHTML;
+
+            document.getElementById('resultsSection').classList.add('show');
+            document.getElementById('btnSubmit').disabled = true;
+            document.getElementById('btnSubmit').textContent = '✅ Jawaban Telah Dinilai';
+
+            // Scroll ke hasil
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+
+            // Simpan data untuk PDF dan email
+            window.hasilUjian = {
+                nama, nis, kelas,
+                tanggal: document.getElementById('tanggal').value,
+                skorPG, skorEssay, skorTotal, nilaiAkhir, gradeLabel,
+                jawabanBenar
+            };
+        }
+
+        // Fungsi unduh PDF lengkap
+        function unduhPDF() {
+            if (!window.hasilUjian) {
+                alert('⚠️ Silakan kirim jawaban terlebih dahulu!');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const h = window.hasilUjian;
+
+            // Header
+            doc.setFillColor(200, 16, 46);
+            doc.rect(0, 0, 210, 30, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(16);
+            doc.text('UJI FORMATIF BAB 3', 105, 12, { align: 'center' });
+            doc.setFontSize(12);
+            doc.text('Kesatuan Indonesia dan Karakteristik Daerah', 105, 20, { align: 'center' });
+            doc.setFontSize(9);
+            doc.text('Pendidikan Pancasila dan Kewarganegaraan - MTsN 6 Agam', 105, 26, { align: 'center' });
+
+            // Data Siswa
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+            let y = 40;
+            doc.text('DATA SISWA', 14, y);
+            y += 6;
+            doc.setFontSize(10);
+            doc.text(`Nama Lengkap : ${h.nama}`, 14, y); y += 6;
+            doc.text(`NIS          : ${h.nis}`, 14, y); y += 6;
+            doc.text(`Kelas        : ${h.kelas}`, 14, y); y += 6;
+            doc.text(`Tanggal      : ${h.tanggal}`, 14, y); y += 10;
+
+            // Skor
+            doc.setFillColor(255, 215, 0);
+            doc.rect(14, y, 182, 25, 'F');
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+            doc.text('HASIL PENILAIAN', 105, y + 6, { align: 'center' });
+            doc.setFontSize(10);
+            doc.text(`Skor Pilihan Ganda : ${h.skorPG} / 100`, 105, y + 13, { align: 'center' });
+            doc.text(`Skor Essay         : ${h.skorEssay} / 100`, 105, y + 19, { align: 'center' });
+            y += 35;
+
+            doc.setFontSize(14);
+            doc.setTextColor(200, 16, 46);
+            doc.text(`Skor Total : ${h.skorTotal} / 200`, 105, y, { align: 'center' });
+            y += 8;
+            doc.setFontSize(18);
+            doc.text(`Nilai Akhir : ${h.nilaiAkhir}`, 105, y, { align: 'center' });
+            y += 8;
+            doc.setFontSize(12);
+            doc.text(h.gradeLabel, 105, y, { align: 'center' });
+            y += 15;
+
+            // Jawaban Essay
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+            doc.text('JAWABAN ESSAY', 14, y);
+            y += 6;
+            doc.setFontSize(9);
+
+            for (let i = 1; i <= 5; i++) {
+                const essay = document.getElementById(`essay${i}`).value.trim() || '(Tidak dijawab)';
+                const lines = doc.splitTextToSize(`Soal ${i}: ${essay}`, 180);
+                
+                if (y + lines.length * 5 > 280) {
+                    doc.addPage();
+                    y = 20;
+                }
+                doc.text(lines, 14, y);
+                y += lines.length * 5 + 3;
+            }
+
+            // Footer
+            y += 10;
+            doc.setFontSize(8);
+            doc.setTextColor(100, 100, 100);
+            doc.text('Dokumen ini dihasilkan secara otomatis oleh Sistem Uji Formatif PPKn MTsN 6 Agam', 105, 285, { align: 'center' });
+            doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, 105, 290, { align: 'center' });
+
+            doc.save(`Uji-Formatif-Bab3-${h.nama.replace(/\s+/g, '_')}.pdf`);
+        }
+
+        // Fungsi unduh skor saja
+        function unduhSkor() {
+            if (!window.hasilUjian) {
+                alert('⚠️ Silakan kirim jawaban terlebih dahulu!');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const h = window.hasilUjian;
+
+            // Header
+            doc.setFillColor(200, 16, 46);
+            doc.rect(0, 0, 210, 25, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(14);
+            doc.text('KARTU HASIL UJI FORMATIF', 105, 10, { align: 'center' });
+            doc.setFontSize(10);
+            doc.text('Pendidikan Pancasila dan Kewarganegaraan - Bab 3', 105, 18, { align: 'center' });
+
+            // Data
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+            let y = 40;
+            doc.text(`Nama  : ${h.nama}`, 14, y); y += 7;
+            doc.text(`NIS   : ${h.nis}`, 14, y); y += 7;
+            doc.text(`Kelas : ${h.kelas}`, 14, y); y += 7;
+            doc.text(`Tanggal: ${h.tanggal}`, 14, y); y += 15;
+
+            // Skor box
+            doc.setDrawColor(200, 16, 46);
+            doc.setLineWidth(1);
+            doc.rect(14, y, 182, 60);
+            
+            doc.setFontSize(12);
+            doc.text('Pilihan Ganda :', 20, y + 12);
+            doc.text(`${h.skorPG} / 100`, 180, y + 12, { align: 'right' });
+            
+            doc.text('Essay         :', 20, y + 25);
+            doc.text(`${h.skorEssay} / 100`, 180, y + 25, { align: 'right' });
+            
+            doc.text('Total Skor    :', 20, y + 38);
+            doc.text(`${h.skorTotal} / 200`, 180, y + 38, { align: 'right' });
+            
+            doc.setFillColor(255, 215, 0);
+            doc.rect(20, y + 45, 170, 10, 'F');
+            doc.setFontSize(13);
+            doc.text(`NILAI AKHIR: ${h.nilaiAkhir}  (${h.gradeLabel})`, 105, y + 52, { align: 'center' });
+
+            y += 75;
+            doc.setFontSize(10);
+            doc.text('Agam, ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }), 140, y);
+            y += 5;
+            doc.text('Guru PPKn,', 140, y);
+            y += 25;
+            doc.text('YULIZAR, S.Pd', 140, y);
+
+            doc.save(`Skor-UjiFormatif-Bab3-${h.nama.replace(/\s+/g, '_')}.pdf`);
+        }
+
+        // Fungsi kirim email
+        function kirimEmail() {
+            if (!window.hasilUjian) {
+                alert('⚠️ Silakan kirim jawaban terlebih dahulu!');
+                return;
+            }
+
+            const h = window.hasilUjian;
+            const subject = encodeURIComponent(`Hasil Uji Formatif Bab 3 - ${h.nama} (${h.kelas})`);
+            const body = encodeURIComponent(
+                `Yth. Bapak YULIZAR, S.Pd\n\n` +
+                `Berikut adalah hasil Uji Formatif Bab 3 - Kesatuan Indonesia dan Karakteristik Daerah:\n\n` +
+                `DATA SISWA\n` +
+                `Nama  : ${h.nama}\n` +
+                `NIS   : ${h.nis}\n` +
+                `Kelas : ${h.kelas}\n` +
+                `Tanggal: ${h.tanggal}\n\n` +
+                `HASIL PENILAIAN\n` +
+                `Pilihan Ganda : ${h.skorPG} / 100\n` +
+                `Essay         : ${h.skorEssay} / 100\n` +
+                `Total Skor    : ${h.skorTotal} / 200\n` +
+                `Nilai Akhir   : ${h.nilaiAkhir}\n` +
+                `Predikat      : ${h.gradeLabel}\n\n` +
+                `Jumlah jawaban benar PG: ${h.jawabanBenar} dari 10 soal\n\n` +
+                `Hormat saya,\n${h.nama}\n` +
+                `MTsN 6 Agam`
+            );
+
+            window.location.href = `mailto:yulizarspd05@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        // Fungsi mulai ulang
+        function mulaiUlang() {
+            if (!confirm('⚠️ Yakin ingin memulai ulang? Semua jawaban akan dihapus.')) return;
+
+            // Reset pilihan ganda
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'incorrect'));
+
+            // Reset essay
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`essay${i}`).value = '';
+            }
+
+            // Reset data siswa
+            document.getElementById('nama').value = '';
+            document.getElementById('nis').value = '';
+            document.getElementById('kelas').value = '';
+            document.getElementById('tanggal').valueAsDate = new Date();
+
+            // Reset hasil
+            document.getElementById('resultsSection').classList.remove('show');
+            document.getElementById('btnSubmit').disabled = false;
+            document.getElementById('btnSubmit').textContent = '✉️ KIRIM JAWABAN & LIHAT HASIL';
+
+            window.hasilUjian = null;
+
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

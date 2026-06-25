@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 3 - Kesatuan Indonesia dan Karakteristik Daerah | Pendidikan Pancasila dan Kewarganegaraan</title>
+    <style>
+        :root {
+            --primary-color: #C8102E;
+            --secondary-color: #FFD700;
+            --dark-color: #222222;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+        nav h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--light-color);
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Bab */
+        .bab-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .bab-hero .label {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .bab-hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .bab-hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: auto;
+            opacity: 0.95;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 2rem;
+            background: var(--light-color);
+        }
+        .action-buttons a {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-home {
+            background: var(--dark-color);
+            color: white;
+        }
+        .btn-home:hover {
+            background: #000;
+            transform: translateY(-2px);
+        }
+        .btn-quiz {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4);
+        }
+        .btn-quiz:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Content */
+        .content {
+            max-width: 900px;
+            margin: auto;
+            padding: 3rem 2rem;
+        }
+        .content h2 {
+            color: var(--primary-color);
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+            font-size: 1.6rem;
+        }
+        .content h3 {
+            color: var(--dark-color);
+            margin: 1.8rem 0 0.8rem;
+            font-size: 1.3rem;
+        }
+        .content h4 {
+            color: var(--primary-color);
+            margin: 1.2rem 0 0.5rem;
+            font-size: 1.1rem;
+        }
+        .content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        .content ul, .content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3c4 100%);
+            border-left: 5px solid var(--secondary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+        .highlight-box strong {
+            color: var(--primary-color);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #1976d2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+        .info-box strong {
+            color: #0d47a1;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: var(--light-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        .quote-box .author {
+            display: block;
+            text-align: right;
+            font-weight: bold;
+            font-style: normal;
+            margin-top: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Karakteristik Cards */
+        .karakteristik-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .karakteristik-card {
+            background: white;
+            border: 2px solid var(--light-color);
+            border-top: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .karakteristik-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .karakteristik-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .karakteristik-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .karakteristik-card .info {
+            background: #ffebee;
+            padding: 0.5rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        /* Table */
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .content table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+        .content table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+        .content table tr:nth-child(even) {
+            background: var(--light-color);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid var(--primary-color);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background: var(--secondary-color);
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+        }
+        .timeline-item .date {
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Exam Tips */
+        .exam-tips {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border: 2px dashed var(--primary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+        .exam-tips h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .exam-tips ul {
+            margin-left: 1.5rem;
+        }
+
+        /* Navigation Footer */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: var(--light-color);
+            border-top: 3px solid var(--primary-color);
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .nav-footer a {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-footer a:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+        .nav-footer a.prev {
+            background: #666;
+        }
+
+        /* Main Footer */
+        footer {
+            background: var(--dark-color);
+            color: #ccc;
+            padding: 2rem;
+            text-align: center;
+        }
+        footer h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        footer .footer-content {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        footer h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.8rem;
+        }
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+        }
+        footer a:hover {
+            color: var(--secondary-color);
+        }
+        footer .copyright {
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bab-hero h1 {
+                font-size: 1.6rem;
+            }
+            .content h2 {
+                font-size: 1.3rem;
+            }
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul li a {
+                margin: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <h2>PPKn MTsN 6 Agam</h2>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a> &raquo; <a href="index.html#bab">Daftar Bab</a> &raquo; <strong>Bab 3 - Kesatuan Indonesia dan Karakteristik Daerah</strong>
+    </div>
+
+    <!-- Hero Bab -->
+    <header class="bab-hero">
+        <span class="label">BAB 3</span>
+        <h1>Kesatuan Indonesia dan Karakteristik Daerah</h1>
+        <p>Memahami konsep Wawasan Nusantara, wilayah kesatuan bangsa Indonesia, serta karakteristik geografis, demografis, ekonomi, dan budaya dari berbagai daerah di Indonesia sebagai kekayaan nasional.</p>
+    </header>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <a href="index.html" class="btn-home">🏠 Beranda</a>
+        <a href="uji-formatif-3.html" class="btn-quiz">📝 Uji Formatif Bab 3</a>
+    </div>
+
+    <!-- Content -->
+    <article class="content">
+
+        <h2>A. Pendahuluan</h2>
+        <p>Indonesia merupakan negara kepulauan terbesar di dunia yang terbentang dari Sabang sampai Merauke. Dengan lebih dari 17.000 pulau, 300 kelompok etnis, dan 700 bahasa daerah, Indonesia memiliki kekayaan alam dan budaya yang luar biasa. Kesatuan Indonesia bukan hanya kesatuan wilayah, tetapi juga kesatuan bangsa, politik, ekonomi, sosial, dan budaya.</p>
+        <p>Pada bab ini, kita akan mempelajari konsep Wawasan Nusantara, dasar hukum wilayah Indonesia, karakteristik berbagai daerah, serta peran daerah dalam membangun kesatuan nasional. Pemahaman ini penting agar siswa dapat menghargai keberagaman dan menjadi warga negara yang cinta tanah air.</p>
+
+        <div class="highlight-box">
+            <strong>🎯 Tujuan Pembelajaran:</strong>
+            <ul style="margin-top: 0.5rem;">
+                <li>Memahami konsep Wawasan Nusantara</li>
+                <li>Menjelaskan dasar hukum wilayah kesatuan Indonesia</li>
+                <li>Mengidentifikasi karakteristik geografis, demografis, ekonomi, dan budaya daerah</li>
+                <li>Menganalisis keunggulan dan keunikan daerah di Indonesia</li>
+                <li>Menghayati nilai-nilai persatuan dalam keberagaman</li>
+            </ul>
+        </div>
+
+        <h2>B. Pengertian Kesatuan Indonesia</h2>
+        <p><strong>Kesatuan Indonesia</strong> adalah konsep bahwa seluruh wilayah, bangsa, dan masyarakat Indonesia merupakan satu kesatuan yang utuh dan tidak terpisahkan. Konsep ini mencakup lima aspek utama:</p>
+        <ol>
+            <li><strong>Kesatuan Wilayah:</strong> Seluruh wilayah Indonesia dari Sabang sampai Merauke adalah satu kesatuan</li>
+            <li><strong>Kesatuan Bangsa:</strong> Seluruh warga negara Indonesia merupakan satu bangsa</li>
+            <li><strong>Kesatuan Politik:</strong> Seluruh wilayah Indonesia berada di bawah satu sistem politik</li>
+            <li><strong>Kesatuan Ekonomi:</strong> Seluruh sumber daya ekonomi merupakan kekayaan bersama</li>
+            <li><strong>Kesatuan Sosial Budaya:</strong> Keberagaman budaya merupakan satu kesatuan budaya bangsa</li>
+        </ol>
+
+        <div class="quote-box">
+            <p>Indonesia bukan sekadar negara, tetapi sebuah gagasan tentang persatuan dalam keberagaman. Kita berbeda-beda tetapi tetap satu.</p>
+            <span class="author">— Semboyan Bhinneka Tunggal Ika</span>
+        </div>
+
+        <h2>C. Wawasan Nusantara</h2>
+        <p><strong>Wawasan Nusantara</strong> adalah cara pandang bangsa Indonesia tentang diri dan lingkungannya berdasarkan Pancasila dan UUD 1945. Wawasan Nusantara menekankan bahwa seluruh wilayah Indonesia merupakan satu kesatuan yang utuh.</p>
+
+        <h3>1. Latar Belakang Wawasan Nusantara</h3>
+        <ul>
+            <li><strong>Falsafah Pancasila:</strong> Sebagai landasan ideologis</li>
+            <li><strong>Kondisi Geografis:</strong> Negara kepulauan terbesar di dunia</li>
+            <li><strong>Sejarah Perjuangan:</strong> Pengalaman sejarah masa penjajahan</li>
+            <li><strong>Kondisi Sosial Budaya:</strong> Keberagaman suku, agama, dan budaya</li>
+        </ul>
+
+        <h3>2. Unsur Dasar Wawasan Nusantara</h3>
+        <ul>
+            <li><strong>Wadah (Contour):</strong> Wilayah Indonesia yang meliputi daratan, lautan, dan udara</li>
+            <li><strong>Isi (Content):</strong> Cita-cita bangsa dan tujuan nasional</li>
+            <li><strong>Tata Laku (Conduct):</strong> Perilaku bangsa Indonesia dalam mencapai cita-cita</li>
+        </ul>
+
+        <h3>3. Asas Wawasan Nusantara</h3>
+        <ol>
+            <li><strong>Kepentingan yang sama:</strong> Tujuan bersama bangsa Indonesia</li>
+            <li><strong>Keadilan:</strong> Keseimbangan antara hak dan kewajiban</li>
+            <li><strong>Kejujuran:</strong> Kesediaan menerima kenyataan secara ikhlas</li>
+            <li><strong>Kekompakan/Kerja sama:</strong> Sinergi dalam mencapai tujuan</li>
+            <li><strong>Kesetiaan:</strong> Kesetiaan terhadap kesepakatan bersama</li>
+        </ol>
+
+        <div class="info-box">
+            <strong>📌 Penting:</strong> Wawasan Nusantara merupakan implementasi dari geopolitik Indonesia. Geopolitik adalah ilmu yang mempelajari hubungan antara politik dan geografi dalam konteks negara.
+        </div>
+
+        <h2>D. Dasar Hukum Wilayah Kesatuan Indonesia</h2>
+        <h3>1. Deklarasi Djuanda (13 Desember 1957)</h3>
+        <p>Deklarasi Djuanda adalah pernyataan Perdana Menteri Ir. H. Djuanda Kartawijaya yang menyatakan bahwa perairan di antara pulau-pulau Indonesia merupakan bagian dari wilayah Indonesia. Sebelum deklarasi ini, wilayah laut Indonesia hanya 3 mil dari pantai, sehingga terdapat "laut bebas" di tengah wilayah Indonesia.</p>
+
+        <div class="highlight-box">
+            <strong>📅 Peristiwa Penting:</strong> Deklarasi Djuanda pada <strong>13 Desember 1957</strong> kemudian diperingati sebagai <strong>Hari Nusantara</strong> setiap tahunnya.
+        </div>
+
+        <h3>2. UNCLOS 1982 (United Nations Convention on the Law of the Sea)</h3>
+        <p>Konvensi PBB tentang Hukum Laut 1982 mengakui konsep <strong>Negara Kepulauan (Archipelagic State)</strong> yang diusulkan Indonesia. Berdasarkan UNCLOS 1982, Indonesia memiliki:</p>
+        <ul>
+            <li><strong>Laut Teritorial:</strong> 12 mil dari garis pantai</li>
+            <li><strong>Zona Tambahan:</strong> 12 mil di luar laut teritorial</li>
+            <li><strong>Zona Ekonomi Eksklusif (ZEE):</strong> 200 mil dari garis pantai</li>
+            <li><strong>Landas Kontinen:</strong> Dasar laut di luar laut teritorial</li>
+        </ul>
+
+        <h3>3. UU No. 17 Tahun 1985</h3>
+        <p>Indonesia meratifikasi UNCLOS 1982 melalui UU No. 17 Tahun 1985, sehingga konsep wilayah kepulauan Indonesia diakui secara internasional.</p>
+
+        <h2>E. Karakteristik Daerah di Indonesia</h2>
+        <p>Indonesia terdiri dari 38 provinsi yang memiliki karakteristik berbeda-beda. Berikut adalah karakteristik utama daerah di Indonesia:</p>
+
+        <h3>1. Karakteristik Geografis</h3>
+        <div class="karakteristik-grid">
+            <div class="karakteristik-card">
+                <div class="icon">🏔️</div>
+                <h4>Wilayah Daratan</h4>
+                <p>Indonesia memiliki daratan seluas ±1.905.000 km² dengan kondisi bervariasi: pegunungan, dataran rendah, pantai, dan lembah.</p>
+                <div class="info">
+                    <strong>Ciri:</strong> Pulau Jawa padat penduduk, Kalimantan luas hutan, Papua pegunungan tinggi
+                </div>
+            </div>
+            <div class="karakteristik-card">
+                <div class="icon">🌊</div>
+                <h4>Wilayah Perairan</h4>
+                <p>Indonesia memiliki wilayah perairan seluas ±5.800.000 km² dengan lebih dari 17.508 pulau.</p>
+                <div class="info">
+                    <strong>Ciri:</strong> Negara maritim, kekayaan laut melimpah, jalur pelayaran strategis
+                </div>
+            </div>
+            <div class="karakteristik-card">
+                <div class="icon">🌋</div>
+                <h4>Ring of Fire</h4>
+                <p>Indonesia terletak di jalur Cincin Api Pasifik dengan 127 gunung berapi aktif.</p>
+                <div class="info">
+                    <strong>Ciri:</strong> Tanah subur, rawan bencana, sumber mineral melimpah
+                </div>
+            </div>
+            <div class="karakteristik-card">
+                <div class="icon">☀️</div>
+                <h4>Iklim Tropis</h4>
+                <p>Indonesia beriklim tropis dengan dua musim: kemarau dan hujan, serta dilalui garis khatulistiwa.</p>
+                <div class="info">
+                    <strong>Ciri:</strong> Curah hujan tinggi, keanekaragaman hayati tinggi
+                </div>
+            </div>
+        </div>
+
+        <h3>2. Karakteristik Demografis</h3>
+        <p>Indonesia memiliki lebih dari 275 juta jiwa penduduk dengan karakteristik:</p>
+        <ul>
+            <li><strong>Komposisi Usia:</strong> Mayoritas penduduk usia produktif (bonus demografi)</li>
+            <li><strong>Penyebaran:</strong> Tidak merata, terpusat di Pulau Jawa</li>
+            <li><strong>Suku Bangsa:</strong> Lebih dari 300 kelompok etnis (Jawa, Sunda, Batak, Minang, dll.)</li>
+            <li><strong>Bahasa:</strong> 700+ bahasa daerah dengan Bahasa Indonesia sebagai pemersatu</li>
+            <li><strong>Agama:</strong> 6 agama resmi (Islam, Kristen, Katolik, Hindu, Buddha, Konghucu)</li>
+        </ul>
+
+        <h3>3. Karakteristik Ekonomi</h3>
+        <p>Setiap daerah memiliki potensi ekonomi yang berbeda:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Wilayah</th>
+                    <th>Potensi Ekonomi Utama</th>
+                    <th>Komoditas Unggulan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sumatera</td>
+                    <td>Perkebunan, Pertambangan</td>
+                    <td>Sawit, Karet, Batubara, Minyak</td>
+                </tr>
+                <tr>
+                    <td>Jawa</td>
+                    <td>Industri, Perdagangan, Jasa</td>
+                    <td>Produk manufaktur, padi</td>
+                </tr>
+                <tr>
+                    <td>Kalimantan</td>
+                    <td>Pertambangan, Kehutanan</td>
+                    <td>Batubara, Kayu, Sawit</td>
+                </tr>
+                <tr>
+                    <td>Sulawesi</td>
+                    <td>Perkebunan, Kelautan</td>
+                    <td>Kakao, Kopi, Cengkeh</td>
+                </tr>
+                <tr>
+                    <td>Bali & Nusa Tenggara</td>
+                    <td>Pariwisata, Peternakan</td>
+                    <td>Wisata, Sapi, Rumput laut</td>
+                </tr>
+                <tr>
+                    <td>Maluku & Papua</td>
+                    <td>Kelautan, Pertambangan</td>
+                    <td>Rempah-rempah, Emas, Gas</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4. Karakteristik Budaya</h3>
+        <p>Indonesia memiliki kekayaan budaya yang luar biasa:</p>
+        <ul>
+            <li><strong>Rumah Adat:</strong> Gadang (Sumbar), Joglo (Jawa), Honai (Papua), Tongkonan (Toraja)</li>
+            <li><strong>Pakaian Adat:</strong> Ulos (Batak), Batik (Jawa), Songket (Sumatera), Tenun (NTT)</li>
+            <li><strong>Tarian Daerah:</strong> Saman (Aceh), Piring (Sumbar), Kecak (Bali), Jaipong (Jakarta)</li>
+            <li><strong>Alat Musik:</strong> Angklung (Jawa Barat), Talempong (Sumbar), Sasando (NTT), Gamelan (Jawa)</li>
+            <li><strong>Makanan Khas:</strong> Rendang (Sumbar), Gudeg (Yogya), Papeda (Papua), Coto (Makassar)</li>
+        </ul>
+
+        <div class="info-box">
+            <strong>🌟 Fakta Menarik:</strong> Rendang dari Sumatera Barat dinobatkan sebagai makanan terlezat di dunia versi CNN pada tahun 2011, 2017, dan 2018.
+        </div>
+
+        <h2>F. Keunggulan dan Keunikan Daerah</h2>
+        <p>Setiap daerah di Indonesia memiliki keunggulan dan keunikan yang menjadi identitasnya:</p>
+
+        <h3>1. Keunggulan Daerah</h3>
+        <ul>
+            <li><strong>Sumber Daya Alam:</strong> Kekayaan alam yang berbeda di setiap daerah</li>
+            <li><strong>Produk Unggulan:</strong> Hasil industri, pertanian, dan kerajinan khas</li>
+            <li><strong>Pariwisata:</strong> Destinasi wisata alam dan budaya yang menarik</li>
+            <li><strong>Tenaga Kerja:</strong> Keahlian khusus yang dimiliki masyarakat setempat</li>
+        </ul>
+
+        <h3>2. Keunikan Daerah</h3>
+        <ul>
+            <li><strong>Tradisi Unik:</strong> Upacara adat, ritual, dan kebiasaan khas</li>
+            <li><strong>Bahasa Daerah:</strong> Dialek dan bahasa lokal yang khas</li>
+            <li><strong>Sistem Sosial:</strong> Struktur masyarakat yang berbeda (matrilineal Minang, patrilineal Batak)</li>
+            <li><strong>Arsitektur:</strong> Bangunan tradisional yang unik</li>
+        </ul>
+
+        <h2>G. Peran Daerah dalam Kesatuan Nasional</h2>
+        <p>Daerah memiliki peran penting dalam membangun kesatuan nasional:</p>
+        <ol>
+            <li><strong>Otonomi Daerah:</strong> Memberikan kewenangan kepada daerah untuk mengatur rumah tangganya sendiri (UU No. 23 Tahun 2014)</li>
+            <li><strong>Pembangunan Berkeadilan:</strong> Setiap daerah berkontribusi pada pembangunan nasional</li>
+            <li><strong>Pelestarian Budaya:</strong> Daerah menjaga kekayaan budaya sebagai identitas bangsa</li>
+            <li><strong>Pengelolaan SDA:</strong> Daerah mengelola sumber daya alam untuk kemakmuran bersama</li>
+            <li><strong>Persatuan:</strong> Daerah memperkuat integrasi nasional melalui kerja sama antar-daerah</li>
+        </ol>
+
+        <div class="highlight-box">
+            <strong>📌 Semboyan:</strong> <em>"Membangun dari desa, membangun dari daerah"</em> – Pembangunan nasional dimulai dari daerah-daerah yang kuat dan mandiri.
+        </div>
+
+        <h2>H. Keragaman Budaya sebagai Kekayaan Bangsa</h2>
+        <p>Keberagaman budaya Indonesia merupakan anugerah Tuhan Yang Maha Esa yang harus dijaga dan dilestarikan. Semboyan <strong>"Bhinneka Tunggal Ika"</strong> (berbeda-beda tetapi tetap satu) yang diambil dari kitab <em>Sutasoma</em> karya Mpu Tantular menjadi pedoman persatuan bangsa.</p>
+
+        <h3>Manfaat Keberagaman Budaya:</h3>
+        <ul>
+            <li>Memperkaya khazanah budaya nasional</li>
+            <li>Menjadi daya tarik pariwisata</li>
+            <li>Memperkuat identitas bangsa</li>
+            <li>Mendorong kreativitas dan inovasi</li>
+            <li>Menjadi modal sosial pembangunan</li>
+        </ul>
+
+        <h3>Tantangan Keberagaman:</h3>
+        <ul>
+            <li>Potensi konflik antar-suku dan antar-agama</li>
+            <li>Etnosentrisme (merasa budayanya paling baik)</li>
+            <li>Globalisasi yang mengikis budaya lokal</li>
+            <li>Kesenjangan pembangunan antar-daerah</li>
+        </ul>
+
+        <h2>I. Tantangan Kesatuan Indonesia di Era Globalisasi</h2>
+        <p>Di era globalisasi, kesatuan Indonesia menghadapi berbagai tantangan:</p>
+        <ol>
+            <li><strong>Separtisme:</strong> Gerakan yang ingin memisahkan diri dari NKRI</li>
+            <li><strong>Disintegrasi Bangsa:</strong> Ancaman perpecahan akibat konflik SARA</li>
+            <li><strong>Globalisasi Budaya:</strong> Masuknya budaya asing yang tidak sesuai</li>
+            <li><strong>Kesenjangan Ekonomi:</strong> Ketimpangan pembangunan antar-daerah</li>
+            <li><strong>Hoaks dan Ujaran Kebencian:</strong> Ancaman di dunia digital</li>
+        </ol>
+
+        <h3>Cara Mengatasi Tantangan:</h3>
+        <ul>
+            <li>Memperkuat pendidikan Pancasila dan kewarganegaraan</li>
+            <li>Meningkatkan pembangunan yang merata</li>
+            <li>Melestarikan budaya lokal</li>
+            <li>Menumbuhkan toleransi dan saling menghargai</li>
+            <li>Mengamalkan nilai-nilai Pancasila dalam kehidupan sehari-hari</li>
+        </ul>
+
+        <h2>J. Relevansi untuk Siswa MTs</h2>
+        <p>Pemahaman tentang kesatuan Indonesia dan karakteristik daerah memiliki relevansi penting bagi siswa MTs:</p>
+        <ul>
+            <li><strong>Nilai Keislaman:</strong> Islam mengajarkan persatuan (<em>ukhuwah</em>) dan penghargaan terhadap perbedaan (<em>ta'aruf</em>)</li>
+            <li><strong>Cinta Tanah Air:</strong> <em>Hubbul wathan minal iman</em> (cinta tanah air sebagian dari iman)</li>
+            <li><strong>Pengamalan Pancasila:</strong> Sila ke-3 "Persatuan Indonesia" dalam kehidupan sehari-hari</li>
+            <li><strong>Pelestarian Budaya:</strong> Melestarikan budaya lokal sebagai bagian dari amanah</li>
+            <li><strong>Toleransi:</strong> Menghargai perbedaan suku, agama, dan budaya</li>
+        </ul>
+
+        <div class="quote-box">
+            <p>Wahai manusia, sesungguhnya Kami telah menciptakan kamu dari seorang laki-laki dan seorang perempuan, dan Kami telah menjadikan kamu berbangsa-bangsa dan bersuku-suku agar kamu saling mengenal.</p>
+            <span class="author">— QS. Al-Hujurat [49]: 13</span>
+        </div>
+
+        <div class="exam-tips">
+            <h3>📝 Poin Penting untuk Ujian:</h3>
+            <ul>
+                <li>Pahami konsep Wawasan Nusantara dan asas-asasnya</li>
+                <li>Hafalkan tanggal Deklarasi Djuanda: 13 Desember 1957</li>
+                <li>Pahami konsep UNCLOS 1982 dan wilayah laut Indonesia</li>
+                <li>Kenali karakteristik geografis, demografis, ekonomi, dan budaya daerah</li>
+                <li>Ingat semboyan Bhinneka Tunggal Ika dan asal-usulnya (Kitab Sutasoma)</li>
+                <li>Pahami peran otonomi daerah dalam kesatuan nasional</li>
+                <li>Siapkan contoh keunggulan dan keunikan daerah di Indonesia</li>
+                <li>Pahami tantangan kesatuan Indonesia di era globalisasi</li>
+                <li>Kaitkan dengan nilai-nilai Islam dan Pancasila</li>
+            </ul>
+        </div>
+
+        <h2>K. Garis Waktu Kesatuan Indonesia</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="date">28 Oktober 1928</span>
+                Sumpah Pemuda – ikrar satu tanah air, satu bangsa, satu bahasa
+            </div>
+            <div class="timeline-item">
+                <span class="date">17 Agustus 1945</span>
+                Proklamasi Kemerdekaan Indonesia
+            </div>
+            <div class="timeline-item">
+                <span class="date">13 Desember 1957</span>
+                Deklarasi Djuanda – wilayah laut Indonesia 12 mil
+            </div>
+            <div class="timeline-item">
+                <span class="date">10 Desember 1982</span>
+                UNCLOS 1982 – pengakuan Negara Kepulauan Indonesia
+            </div>
+            <div class="timeline-item">
+                <span class="date">1985</span>
+                UU No. 17 Tahun 1985 – ratifikasi UNCLOS oleh Indonesia
+            </div>
+            <div class="timeline-item">
+                <span class="date">1999</span>
+                UU No. 22 Tahun 1999 – awal Otonomi Daerah
+            </div>
+            <div class="timeline-item">
+                <span class="date">2014</span>
+                UU No. 23 Tahun 2014 – Pemerintahan Daerah (revisi)
+            </div>
+            <div class="timeline-item">
+                <span class="date">13 Desember (setiap tahun)</span>
+                Hari Nusantara – peringatan Deklarasi Djuanda
+            </div>
+        </div>
+
+    </article>
+
+    <!-- Navigation Footer -->
+    <div class="nav-footer">
+        <a href="2.html" class="prev">⬅ Bab Sebelumnya</a>
+        <a href="uji-formatif-3.html">📝 Uji Formatif Bab 3</a>
+        <a href="4.html">Bab Selanjutnya →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Pendidikan Pancasila dan Kewarganegaraan</h4>
+                <p style="font-size: 0.9rem;">Buku pegangan untuk siswa MTsN 6 Agam dalam mempelajari nilai-nilai Pancasila dan kewarganegaraan.</p>
+            </div>
+            <div>
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <a href="mailto:yulizarspd05@gmail.com">yulizarspd05@gmail.com</a>
+                <a href="#">MTsN 6 Agam</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 YULIZAR, S.Pd - MTsN 6 Agam. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

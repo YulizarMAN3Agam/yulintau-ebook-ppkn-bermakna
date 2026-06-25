@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendidikan Pancasila dan Kewarganegaraan | Yulizar, S.Pd</title>
+    <style>
+        :root {
+            --primary-color: #C8102E; /* Merah Pancasila */
+            --secondary-color: #FFD700; /* Emas */
+            --dark-color: #222222;
+            --light-color: #F8F9FA;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+        }
+        nav h2 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8B0000 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero p.subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        .hero .author-info {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .hero .btn {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+        .hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+        section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* Tentang Buku */
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .feature-card {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Struktur & Bab */
+        .structure {
+            background: var(--light-color);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+        .structure ul {
+            list-style: none;
+            max-width: 600px;
+            margin: auto;
+        }
+        .structure ul li {
+            padding: 0.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        .bab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .bab-card {
+            background: #fff;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        .bab-card:hover {
+            border-left-color: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .bab-card h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        .bab-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        .bab-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Penulis */
+        .author-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            background: var(--light-color);
+            padding: 3rem;
+            border-radius: 15px;
+        }
+        .author-avatar {
+            flex: 1;
+            text-align: center;
+        }
+        .author-avatar .avatar-circle {
+            width: 150px;
+            height: 150px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(200, 16, 46, 0.3);
+        }
+        .author-details {
+            flex: 2;
+        }
+        .author-details h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        .author-details .role {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .author-details blockquote {
+            font-style: italic;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 1rem;
+            margin-top: 1.5rem;
+            color: #555;
+        }
+
+        /* Kontak & Footer */
+        .contact-info {
+            text-align: center;
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        .contact-info p {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #111;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav ul li a {
+                margin: 0 0.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .author-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <h2>PPKn MTsN 6 Agam</h2>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang Buku</a></li>
+                <li><a href="#bab">Daftar Bab</a></li>
+                <li><a href="#penulis">Penulis</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="beranda">
+        <h1>PENDIDIKAN PANCASILA DAN KEWARGANEGARAAN</h1>
+        <p class="subtitle">Membangun Karakter, Kebhinekaan, dan Cinta Tanah Air</p>
+        <div class="author-info">
+            <p><strong>Penulis:</strong> YULIZAR, S.Pd</p>
+            <p><strong>Sekolah:</strong> MTsN 6 Agam</p>
+        </div>
+        <a href="#bab" class="btn">Lihat Daftar Bab</a>
+    </header>
+
+    <!-- Tentang Buku -->
+    <section id="tentang">
+        <h2>Tentang Buku</h2>
+        <p class="about-content">
+            Buku ini dirancang sebagai pegangan utama bagi siswa MTsN 6 Agam dalam mempelajari Pendidikan Pancasila dan Kewarganegaraan. Buku ini mengintegrasikan nilai-nilai luhur Pancasila, pemahaman konstitusi, dan kebhinekaan untuk membentuk karakter siswa yang unggul, toleran, dan cinta tanah air.
+        </p>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="icon">📚</div>
+                <h3>10 Bab Lengkap</h3>
+                <p>Dari sejarah kelahiran Pancasila hingga evaluasi pembelajaran terstruktur.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🇮🇩</div>
+                <h3>Berbasis Nilai Pancasila</h3>
+                <p>Menanamkan karakter, gotong royong, dan cinta lingkungan.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">💡</div>
+                <h3>Kontekstual & Inovatif</h3>
+                <p>Materi disesuaikan dengan karakteristik daerah dan perkembangan siswa.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">✅</div>
+                <h3>Evaluasi Terstruktur</h3>
+                <p>Dilengkapi Ulangan Harian (UH), UTS, dan UAS untuk mengukur pemahaman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Struktur & Daftar Bab -->
+    <section id="bab">
+        <h2>Struktur & Daftar Bab</h2>
+        
+        <div class="structure">
+            <h3 style="text-align: center; margin-bottom: 1rem; color: var(--dark-color);">Struktur Pembahasan</h3>
+            <ul>
+                <li><strong>Bab 1-6:</strong> Materi Inti Pancasila, Norma, dan Kewarganegaraan</li>
+                <li><strong>Bab 7:</strong> Ulangan Harian (UH)</li>
+                <li><strong>Bab 8:</strong> Ujian Tengah Semester (UTS)</li>
+                <li><strong>Bab 9-10:</strong> Ujian Akhir Semester (UAS 1 & UAS 2)</li>
+            </ul>
+        </div>
+
+        <p style="text-align: center; margin-bottom: 2rem; font-size: 1.1rem;">
+            Klik pada setiap bab untuk membuka materi lengkap. Materi akan terbuka di tab baru.
+        </p>
+
+        <div class="bab-grid">
+            <div class="bab-card">
+                <h4>Bab 1</h4>
+                <p>Sejarah Kelahiran Pancasila</p>
+                <a href="1.html" target="_blank">Buka Materi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 2</h4>
+                <p>Norma dan UUD NRI Tahun 1945</p>
+                <a href="2.html" target="_blank">Buka Materi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 3</h4>
+                <p>Kesatuan Indonesia dan Karakteristik Daerah</p>
+                <a href="3.html" target="_blank">Buka Materi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 4</h4>
+                <p>Kebhinnekaan Indonesia</p>
+                <a href="4.html" target="_blank">Buka Materi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 5</h4>
+                <p>Menghargai Lingkungan dan Budaya Lokal</p>
+                <a href="5.html" target="_blank">Buka Materi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 6</h4>
+                <p>Bekerjasama dan Bergotong Royong</p>
+                <a href="6.html" target="_blank">Buka Materi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 7</h4>
+                <p>Ulangan Harian (UH)</p>
+                <a href="7.html" target="_blank">Buka Evaluasi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 8</h4>
+                <p>Ujian Tengah Semester (UTS)</p>
+                <a href="8.html" target="_blank">Buka Evaluasi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 9</h4>
+                <p>Ujian Akhir Semester 1 (UAS 1)</p>
+                <a href="9.html" target="_blank">Buka Evaluasi &rarr;</a>
+            </div>
+            <div class="bab-card">
+                <h4>Bab 10</h4>
+                <p>Ujian Akhir Semester 2 (UAS 2)</p>
+                <a href="10.html" target="_blank">Buka Evaluasi &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Penulis -->
+    <section id="penulis">
+        <h2>Tentang Penulis</h2>
+        <div class="author-section">
+            <div class="author-avatar">
+                <div class="avatar-circle">Y</div>
+            </div>
+            <div class="author-details">
+                <h3>YULIZAR, S.Pd</h3>
+                <p class="role">Guru Pendidikan Pancasila dan Kewarganegaraan di MTsN 6 Agam</p>
+                <p>
+                    Penulis adalah seorang pendidik yang berdedikasi di MTsN 6 Agam. Dengan pengalaman mengajar yang luas, beliau fokus pada penanaman nilai-nilai Pancasila dan kewarganegaraan untuk membentuk generasi muda yang berkarakter, cinta tanah air, dan berakhlak mulia. Buku ini disusun berdasarkan pengalaman interaktif di kelas dan pemahaman mendalam tentang karakteristik siswa.
+                </p>
+                <blockquote>
+                    "Pendidikan Pancasila bukan sekadar hafalan, melainkan penanaman nilai yang hidup dalam setiap langkah dan tindakan siswa untuk Indonesia yang lebih baik."
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+        <h2>Informasi Kontak</h2>
+        <div class="contact-info">
+            <p>Untuk informasi lebih lanjut tentang buku ini atau materi pembelajaran, silakan hubungi:</p>
+            <p><strong>Email:</strong> <a href="mailto:yulizarspd05@gmail.com">yulizarspd05@gmail.com</a></p>
+            <p><strong>Institusi:</strong> MTsN 6 Agam</p>
+            <p><strong>Tahun Terbit:</strong> 2026</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 YULIZAR, S.Pd - MTsN 6 Agam</p>
+        <p>Pendidikan Pancasila dan Kewarganegaraan | Hak Cipta Dilindungi</p>
+    </footer>
+
+</body>
+</html>
